@@ -122,6 +122,7 @@ function invoiced(): Admitted & { invoice: Record<string, unknown> } {
     hizmetDetaylari: [],
     trafikKazasiOdemeYuzdesi: 0,
     ilaveUcret: 0,
+    ktsHbysKodu: "SYNTHETIC_HBYS_001",
     muvafakatVar: "E",
   });
   if (invoice["sonucKodu"] !== "0000") {

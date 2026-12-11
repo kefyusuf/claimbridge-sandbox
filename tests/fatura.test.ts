@@ -62,6 +62,7 @@ function faturaRequest(basvuruNo: string): Record<string, unknown> {
     hizmetDetaylari: [],
     trafikKazasiOdemeYuzdesi: 0,
     ilaveUcret: 0,
+    ktsHbysKodu: "SYNTHETIC_HBYS_001",
     muvafakatVar: "E",
   };
 }
@@ -133,10 +134,10 @@ describe("sandbox invoice registration (M3)", () => {
 
   it("rejects an invoice missing a required DVO field", () => {
     const request = faturaRequest(env.basvuru);
-    delete request["muvafakatVar"];
+    delete request["faturaRefNo"];
     const result = env.sandbox.call(FATURA_KAYIT, request);
     expect(result["sonucKodu"]).toBe("SANDBOX_VALIDATION_ERROR");
-    expect(String(result["sonucMesaji"])).toContain("muvafakatVar");
+    expect(String(result["sonucMesaji"])).toContain("faturaRefNo");
   });
 
   it("replays the duplicate-invoice scenario contract verbatim", () => {

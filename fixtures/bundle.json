@@ -1,6 +1,6 @@
 {
-  "specVersion": "0.15.0",
-  "generatedAt": "2026-12-11T17:25:09.846Z",
+  "specVersion": "0.16.0",
+  "generatedAt": "2026-12-11T18:17:55.272Z",
   "sources": [
     {
       "id": "medula-hastane-guide-2026-06-17",
@@ -12687,6 +12687,16 @@
           "sourceType": "official-guide",
           "guideVersion": "2026-06-17",
           "confidence": "extracted"
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 241,
+          "section": "Tablo 4.3.1.b - FaturaCevapDVO",
+          "confidence": "extracted",
+          "notes": "Completed in 0.16.0 against edition 3.1.1 (eight columns; it had stayed draft with four). hastaBasvuruNo, faturaRefNo, hataliKayitlar and faturaDetaylari recovered. The response table of FaturaKayit and FaturaTutarOku (4.3.4, s.246)."
         }
       ],
       "fields": [
@@ -12696,8 +12706,8 @@
           "type": "string",
           "enumRef": null,
           "required": true,
-          "length": null,
-          "description": "Result code; 0000 means success, any other value is an error.",
+          "length": 4,
+          "description": "Result code of the invoice operation; 0000 means success, any other value is an error (s.241).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -12705,6 +12715,13 @@
               "id": "medula-hastane-guide-2026-06-17",
               "sourceType": "official-guide",
               "guideVersion": "2026-06-17",
+              "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 241,
               "confidence": "extracted"
             }
           ],
@@ -12719,7 +12736,7 @@
           "enumRef": null,
           "required": true,
           "length": null,
-          "description": "Human-readable result message accompanying the result code.",
+          "description": "Result explanation; on error the reason is given here (s.241).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -12727,6 +12744,13 @@
               "id": "medula-hastane-guide-2026-06-17",
               "sourceType": "official-guide",
               "guideVersion": "2026-06-17",
+              "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 241,
               "confidence": "extracted"
             }
           ],
@@ -12741,7 +12765,7 @@
           "enumRef": null,
           "required": false,
           "length": null,
-          "description": "Invoice delivery number generated on successful submission; null on failure.",
+          "description": "Delivery number returned when the invoice was saved without error; from here on it is used in the invoice operations (s.241).",
           "sensitive": false,
           "syntheticOnlyRecommended": true,
           "sourceRefs": [
@@ -12749,6 +12773,13 @@
               "id": "medula-hastane-guide-2026-06-17",
               "sourceType": "official-guide",
               "guideVersion": "2026-06-17",
+              "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 241,
               "confidence": "extracted"
             }
           ],
@@ -12768,7 +12799,7 @@
           "enumRef": null,
           "required": false,
           "length": null,
-          "description": "Total invoice amount reported on successful submission.",
+          "description": "Invoice amount calculated by the GSS (s.241).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -12776,6 +12807,13 @@
               "id": "medula-hastane-guide-2026-06-17",
               "sourceType": "official-guide",
               "guideVersion": "2026-06-17",
+              "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 241,
               "confidence": "extracted"
             }
           ],
@@ -12787,9 +12825,101 @@
           ],
           "introducedIn": null,
           "deprecatedIn": null
+        },
+        {
+          "name": "hastaBasvuruNo",
+          "displayName": "Hasta Basvuru Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Patient application number, given to the patient by the institution, that the invoice belongs to (s.241).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 241,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "faturaRefNo",
+          "displayName": "Fatura Referans Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": 20,
+          "description": "Invoice reference number assigned by the institution (s.241).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 241,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "hataliKayitlar",
+          "displayName": "Hatali Kayitlar",
+          "type": "array",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "The invoice's erroneous records, FaturaHataDVO rows (Tablo 4.3.1.d, s.242).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 241,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "faturaDetaylari",
+          "displayName": "Fatura Detaylari",
+          "type": "array",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "The invoice's detail records, FaturaDetayDVO rows (Tablo 4.3.1.e, s.242).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 241,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
         }
       ],
-      "status": "draft"
+      "status": "reviewed"
     },
     {
       "id": "FaturaCevapDetayDVO",
@@ -12959,10 +13089,105 @@
       "status": "reviewed"
     },
     {
+      "id": "FaturaDetayDVO",
+      "domain": "fatura-kayit",
+      "direction": "output",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 242,
+          "section": "Tablo 4.3.1.e - FaturaDetayDVO",
+          "confidence": "extracted",
+          "notes": "A row of FaturaCevapDVO.faturaDetaylari (Tablo 4.3.1.b, s.241). Registered in 0.16.0; the output table has no required column."
+        }
+      ],
+      "fields": [
+        {
+          "name": "takipNo",
+          "displayName": "Takip Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Tracking number the detail row belongs to (s.242).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 242,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "takipToplamTutar",
+          "displayName": "Takip Toplam Tutari",
+          "type": "decimal",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Total amount calculated for the takip, sent by the GSS (s.242).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 242,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "islemDetaylari",
+          "displayName": "Islem Detaylari",
+          "type": "array",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "The detail information of the operations, IslemDetayDVO rows (Tablo 4.3.1.f, s.242-243).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 242,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
       "id": "FaturaGirisDVO",
       "domain": "fatura-kayit",
       "direction": "input",
       "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-2026-06-17",
+          "sourceType": "official-guide",
+          "guideVersion": "2026-06-17",
+          "confidence": "extracted"
+        },
         {
           "id": "medula-hastane-guide-3-1-1-2026-10-19",
           "sourceType": "official-guide",
@@ -12970,7 +13195,8 @@
           "fetchedAt": "2026-11-15",
           "page": 240,
           "section": "Tablo 4.3.1.a - FaturaGirisDVO",
-          "confidence": "extracted"
+          "confidence": "extracted",
+          "notes": "Completed in 0.16.0 against edition 3.1.1 (sixteen columns). The five green-card referral columns were recovered and three attributes corrected: ktsHbysKodu is \"Evet\", muvafakatVar is \"Hayir\" (mandatory only for uncontracted institutions) and the guide prints lengths for faturaTarihi, hastaTelefon and hastaAdres. The hizmetDetaylari rows are HizmetDetayDVO (Tablo 4.3.1.c); the v0.1 placeholder FaturaHizmetDetayDVO had no table in this edition and was removed."
         }
       ],
       "fields": [
@@ -12981,7 +13207,7 @@
           "enumRef": null,
           "required": true,
           "length": null,
-          "description": "Healthcare facility code of the invoicing institution.",
+          "description": "Healthcare facility code of the invoicing institution (s.240).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -12989,6 +13215,13 @@
               "id": "medula-hastane-guide-2026-06-17",
               "sourceType": "official-guide",
               "guideVersion": "2026-06-17",
+              "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
               "confidence": "extracted"
             }
           ],
@@ -13002,8 +13235,8 @@
           "type": "date",
           "enumRef": null,
           "required": true,
-          "length": null,
-          "description": "Invoice date.",
+          "length": 10,
+          "description": "Invoice date, dd.MM.yyyy format (s.240).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -13011,6 +13244,13 @@
               "id": "medula-hastane-guide-2026-06-17",
               "sourceType": "official-guide",
               "guideVersion": "2026-06-17",
+              "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
               "confidence": "extracted"
             }
           ],
@@ -13025,7 +13265,7 @@
           "enumRef": null,
           "required": true,
           "length": null,
-          "description": "Patient application number whose registered services are being invoiced.",
+          "description": "Patient application number, given to the patient by the institution, whose registered services are being invoiced (s.240).",
           "sensitive": false,
           "syntheticOnlyRecommended": true,
           "sourceRefs": [
@@ -13033,6 +13273,13 @@
               "id": "medula-hastane-guide-2026-06-17",
               "sourceType": "official-guide",
               "guideVersion": "2026-06-17",
+              "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
               "confidence": "extracted"
             }
           ],
@@ -13047,7 +13294,7 @@
           "enumRef": null,
           "required": true,
           "length": 20,
-          "description": "Institution-side invoice reference number (s.240).",
+          "description": "Invoice reference number assigned by the institution (s.240).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -13070,7 +13317,7 @@
           "enumRef": null,
           "required": true,
           "length": null,
-          "description": "Service lines being invoiced (FaturaHizmetDetayDVO records).",
+          "description": "The invoice's service details, HizmetDetayDVO rows (Tablo 4.3.1.c, s.241-242).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -13079,10 +13326,132 @@
               "sourceType": "official-guide",
               "guideVersion": "2026-06-17",
               "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
+              "confidence": "extracted"
             }
           ],
           "conditionalRequired": [],
           "introducedIn": null,
+          "deprecatedIn": null
+        },
+        {
+          "name": "yesilKartSevkEdilenBransKodu",
+          "displayName": "Yesil Kart Sevk Edilen Brans Kodu",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Branch code the green-card holder was referred to (s.240).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "yesilKartSevkEdilenTesisKodu",
+          "displayName": "Yesil Kart Sevk Edilen Tesis Kodu",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Facility code the green-card holder was referred to; the guide prints String without a length (s.240).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "yesilKartSevkEdilenTesisAdi",
+          "displayName": "Yesil Kart Sevk Edilen Tesis Adi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Facility name the green-card holder was referred to (s.240).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "yesilKartSevkEdilenTakipTipi",
+          "displayName": "Yesil Kart Sevk Edilen Takip Tipi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Tracking record type of the green-card referral; the table prints no value list (s.240).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "yesilKartSevkEdilenAciklama",
+          "displayName": "Yesil Kart Sevk Edilen Aciklama",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Explanation of the green-card referral (s.240). The guide's description column repeats the previous row (\"takip tipi\") here - a copy-paste error; the parameter name is the reliable part.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
           "deprecatedIn": null
         },
         {
@@ -13141,9 +13510,9 @@
           "displayName": "KTS HBYS Kodu",
           "type": "string",
           "enumRef": null,
-          "required": false,
+          "required": true,
           "length": null,
-          "description": "Hospital information system (HBYS) code used by the KTS integration.",
+          "description": "Hospital information system (HBYS) code used by the KTS integration (s.240). Verification correction in 0.16.0 - the guide marks the column \"Evet\"; it had been registered as optional.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -13153,6 +13522,13 @@
               "guideVersion": "2026-06-17",
               "confidence": "inferred",
               "notes": "Required flag assumed optional; verify against the guide field table."
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
+              "confidence": "extracted"
             }
           ],
           "conditionalRequired": [],
@@ -13165,8 +13541,8 @@
           "type": "string",
           "enumRef": null,
           "required": false,
-          "length": null,
-          "description": "Patient contact phone. Examples must use synthetic placeholders only.",
+          "length": 10,
+          "description": "Patient phone number, ten digits; when filled, the patient's phone is updated (s.240). Synthetic placeholders only.",
           "sensitive": true,
           "syntheticOnlyRecommended": true,
           "sourceRefs": [
@@ -13174,6 +13550,13 @@
               "id": "medula-hastane-guide-2026-06-17",
               "sourceType": "official-guide",
               "guideVersion": "2026-06-17",
+              "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
               "confidence": "extracted"
             }
           ],
@@ -13187,8 +13570,8 @@
           "type": "string",
           "enumRef": null,
           "required": false,
-          "length": null,
-          "description": "Patient contact address. Examples must use synthetic placeholders only.",
+          "length": 100,
+          "description": "Patient address; when filled, the patient's address is updated (s.240). Synthetic placeholders only.",
           "sensitive": true,
           "syntheticOnlyRecommended": true,
           "sourceRefs": [
@@ -13196,6 +13579,13 @@
               "id": "medula-hastane-guide-2026-06-17",
               "sourceType": "official-guide",
               "guideVersion": "2026-06-17",
+              "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 240,
               "confidence": "extracted"
             }
           ],
@@ -13208,9 +13598,9 @@
           "displayName": "Muvafakat Var",
           "type": "string",
           "enumRef": null,
-          "required": true,
-          "length": 1,
-          "description": "Patient consent flag sent as E (Evet) or H (Hayir) by uncontracted institutions (s.240 and changelog s.12, edition 3.1.1). Verification correction - the v0.1 draft modeled a boolean.",
+          "required": false,
+          "length": null,
+          "description": "Consent of the patient or their relative, sent as E (Evet - the service fee is to be paid to the uncontracted provider) or H (Hayir - the person pays the fee themselves) by uncontracted institutions (s.240 and changelog s.12, edition 3.1.1). Verification correction in 0.16.0 - the guide marks the column \"Hayir\" and makes it mandatory only for uncontracted institutions; it had been registered as always required. The v0.1 draft modeled a boolean.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -13222,7 +13612,12 @@
               "confidence": "extracted"
             }
           ],
-          "conditionalRequired": [],
+          "conditionalRequired": [
+            {
+              "condition": "uncontracted institutions (sozlesmesiz SHS)",
+              "note": "guide - \"Sozlesmesiz SHSler icin zorunlu alan\" (s.240)"
+            }
+          ],
           "introducedIn": null,
           "deprecatedIn": null
         }
@@ -13230,113 +13625,116 @@
       "status": "reviewed"
     },
     {
-      "id": "FaturaHizmetDetayDVO",
+      "id": "FaturaHataDVO",
       "domain": "fatura-kayit",
-      "direction": "shared",
+      "direction": "output",
       "sourceRefs": [
         {
-          "id": "medula-hastane-guide-2026-06-17",
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
           "sourceType": "official-guide",
-          "guideVersion": "2026-06-17",
-          "confidence": "extracted"
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 242,
+          "section": "Tablo 4.3.1.d - FaturaHataDVO",
+          "confidence": "extracted",
+          "notes": "A row of FaturaCevapDVO.hataliKayitlar (Tablo 4.3.1.b, s.241). Registered in 0.16.0; the output table has no required column."
         }
       ],
       "fields": [
         {
-          "name": "islemSiraNo",
-          "displayName": "Islem Sira Numarasi",
-          "type": "integer",
-          "enumRef": null,
-          "required": true,
-          "length": null,
-          "description": "Sequence number of the registered operation line being invoiced.",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
-          "sourceRefs": [
-            {
-              "id": "medula-hastane-guide-2026-06-17",
-              "sourceType": "official-guide",
-              "guideVersion": "2026-06-17",
-              "confidence": "inferred",
-              "notes": "Field set for this shared DVO is minimal in v0.1; extend after guide verification."
-            }
-          ],
-          "conditionalRequired": [],
-          "introducedIn": null,
-          "deprecatedIn": null
-        },
-        {
-          "name": "islemKodu",
-          "displayName": "Islem Kodu",
+          "name": "takipNo",
+          "displayName": "Takip Numarasi",
           "type": "string",
           "enumRef": null,
-          "codeSystem": "SUT",
-          "required": true,
+          "required": false,
           "length": null,
-          "description": "Procedure code (SUT movement code) of the invoiced service line.",
+          "description": "Tracking number of the erroneous record (s.242).",
           "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
-              "id": "medula-hastane-guide-2026-06-17",
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
               "sourceType": "official-guide",
-              "guideVersion": "2026-06-17",
-              "confidence": "inferred",
-              "notes": "Field set for this shared DVO is minimal in v0.1; extend after guide verification."
+              "guideVersion": "3.1.1",
+              "page": 242,
+              "confidence": "extracted"
             }
           ],
           "conditionalRequired": [],
-          "introducedIn": null,
+          "introducedIn": "0.16.0",
           "deprecatedIn": null
         },
         {
-          "name": "adet",
-          "displayName": "Adet",
-          "type": "integer",
+          "name": "hataKodu",
+          "displayName": "Hata Kodu",
+          "type": "string",
           "enumRef": null,
-          "required": true,
-          "length": null,
-          "description": "Quantity of the invoiced service line.",
+          "required": false,
+          "length": 4,
+          "description": "Error code; a value other than 0000 means there is an error (s.242).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
             {
-              "id": "medula-hastane-guide-2026-06-17",
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
               "sourceType": "official-guide",
-              "guideVersion": "2026-06-17",
-              "confidence": "inferred",
-              "notes": "Field set for this shared DVO is minimal in v0.1; extend after guide verification."
+              "guideVersion": "3.1.1",
+              "page": 242,
+              "confidence": "extracted"
             }
           ],
           "conditionalRequired": [],
-          "introducedIn": null,
+          "introducedIn": "0.16.0",
           "deprecatedIn": null
         },
         {
-          "name": "birimFiyat",
-          "displayName": "Birim Fiyat",
-          "type": "decimal",
+          "name": "hataMesaji",
+          "displayName": "Hata Mesaji",
+          "type": "string",
           "enumRef": null,
-          "required": true,
+          "required": false,
           "length": null,
-          "description": "Unit price of the invoiced service line.",
+          "description": "Error explanation (s.242).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
             {
-              "id": "medula-hastane-guide-2026-06-17",
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
               "sourceType": "official-guide",
-              "guideVersion": "2026-06-17",
-              "confidence": "inferred",
-              "notes": "Field set for this shared DVO is minimal in v0.1; extend after guide verification."
+              "guideVersion": "3.1.1",
+              "page": 242,
+              "confidence": "extracted"
             }
           ],
           "conditionalRequired": [],
-          "introducedIn": null,
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "hizmetSunucuRefNo",
+          "displayName": "Hizmet Sunucu Referans No",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Service-provider reference number of the service line the error was given for (s.242).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 242,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
           "deprecatedIn": null
         }
       ],
-      "status": "draft"
+      "status": "reviewed"
     },
     {
       "id": "FaturaIptalCevapDVO",
@@ -13350,7 +13748,8 @@
           "fetchedAt": "2026-11-15",
           "page": 243,
           "section": "Tablo 4.3.2.b - FaturaIptalCevapDVO",
-          "confidence": "extracted"
+          "confidence": "extracted",
+          "notes": "Completed in 0.16.0: the table has three columns. hataKodu, hataMesaji and faturaTeslimNo are columns of the row table (Tablo 4.3.2.c); they had been flattened onto this response in v0.2 and moved to FaturaIptalHataliKayitDVO rows."
         }
       ],
       "fields": [
@@ -13401,13 +13800,13 @@
           "deprecatedIn": null
         },
         {
-          "name": "hataKodu",
-          "displayName": "Hata Kodu",
-          "type": "string",
+          "name": "hataliKayitlar",
+          "displayName": "Hatali Kayitlar",
+          "type": "array",
           "enumRef": null,
           "required": false,
-          "length": 4,
-          "description": "Error code for invoices that could not be cancelled (s.244).",
+          "length": null,
+          "description": "The delivery numbers of the invoices that could not be cancelled, FaturaIptalHataliKayitDVO rows (Tablo 4.3.2.c, s.243-244).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -13415,58 +13814,12 @@
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
               "sourceType": "official-guide",
               "guideVersion": "3.1.1",
-              "page": 244,
+              "page": 243,
               "confidence": "extracted"
             }
           ],
           "conditionalRequired": [],
-          "introducedIn": "0.2.0",
-          "deprecatedIn": null
-        },
-        {
-          "name": "hataMesaji",
-          "displayName": "Hata Mesaji",
-          "type": "string",
-          "enumRef": null,
-          "required": false,
-          "length": null,
-          "description": "Error explanation for invoices that could not be cancelled (s.244).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
-          "sourceRefs": [
-            {
-              "id": "medula-hastane-guide-3-1-1-2026-10-19",
-              "sourceType": "official-guide",
-              "guideVersion": "3.1.1",
-              "page": 244,
-              "confidence": "extracted"
-            }
-          ],
-          "conditionalRequired": [],
-          "introducedIn": "0.2.0",
-          "deprecatedIn": null
-        },
-        {
-          "name": "faturaTeslimNo",
-          "displayName": "Fatura Teslim Numarasi",
-          "type": "string",
-          "enumRef": null,
-          "required": false,
-          "length": null,
-          "description": "Delivery number of the invoice that could not be cancelled due to the error (s.244).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": true,
-          "sourceRefs": [
-            {
-              "id": "medula-hastane-guide-3-1-1-2026-10-19",
-              "sourceType": "official-guide",
-              "guideVersion": "3.1.1",
-              "page": 244,
-              "confidence": "extracted"
-            }
-          ],
-          "conditionalRequired": [],
-          "introducedIn": "0.2.0",
+          "introducedIn": "0.16.0",
           "deprecatedIn": null
         }
       ],
@@ -13555,6 +13908,95 @@
           ],
           "conditionalRequired": [],
           "introducedIn": "0.2.0",
+          "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "FaturaIptalHataliKayitDVO",
+      "domain": "fatura-kayit",
+      "direction": "output",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 243,
+          "section": "Tablo 4.3.2.c - FaturaIptalHataliKayitDVO (rows on s.244)",
+          "confidence": "extracted",
+          "notes": "A row of FaturaIptalCevapDVO.hataliKayitlar (Tablo 4.3.2.b, s.243). Its three columns had been flattened onto the response in v0.2; registered as the row table in 0.16.0."
+        }
+      ],
+      "fields": [
+        {
+          "name": "hataKodu",
+          "displayName": "Hata Kodu",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": 4,
+          "description": "Error code (s.244).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 244,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "hataMesaji",
+          "displayName": "Hata Mesaji",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Error explanation (s.244).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 244,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "faturaTeslimNo",
+          "displayName": "Fatura Teslim Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Delivery number of the invoice that could not be cancelled because of the error (s.244).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 244,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.16.0",
           "deprecatedIn": null
         }
       ],
@@ -48276,7 +48718,7 @@
             "field": null
           },
           "condition": null,
-          "assertion": "saglikTesisKodu, faturaTarihi, hastaBasvuruNo, faturaRefNo and hizmetDetaylari are mandatory for fatura-kayit.",
+          "assertion": "saglikTesisKodu, faturaTarihi, hastaBasvuruNo, faturaRefNo, hizmetDetaylari, trafikKazasiOdemeYuzdesi, ilaveUcret and ktsHbysKodu are mandatory for fatura-kayit (Tablo 4.3.1.a marks eight columns \"Evet\", s.240); muvafakatVar is mandatory only for uncontracted institutions; the sandbox must reject a request missing any mandatory column with a validation error.",
           "severity": "error",
           "sourceRefs": [
             {
@@ -48284,9 +48726,17 @@
               "sourceType": "official-guide",
               "guideVersion": "2026-06-17",
               "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "fetchedAt": "2026-11-15",
+              "page": 240,
+              "confidence": "extracted"
             }
           ],
-          "status": "draft"
+          "status": "reviewed"
         }
       ]
     },
