@@ -1,6 +1,6 @@
 {
-  "specVersion": "0.12.0",
-  "generatedAt": "2026-11-28T04:32:26.105Z",
+  "specVersion": "0.13.0",
+  "generatedAt": "2026-12-11T15:26:54.280Z",
   "sources": [
     {
       "id": "medula-hastane-guide-2026-06-17",
@@ -9901,7 +9901,7 @@
           "enumRef": null,
           "required": false,
           "length": null,
-          "description": "Bone-marrow admissions requiring documents (EKDSBelgeGerekenTakipDVO[], Tablo 4.1.22.c); nested composite, expansion is v0.3 scope (s.187)",
+          "description": "Admissions that require an EKDS (Elektronik Kimlik Doğrulanma Sistemi, s.14) document, as EKDSBelgeGerekenTakipDVO rows (Tablo 4.1.22.c, s.188). The guide prints this response table with the caption \"Tablo – 4.1.23.b\" (s.186) - a caption typo for 4.1.22.b.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -9961,6 +9961,324 @@
           ],
           "conditionalRequired": [],
           "introducedIn": "0.2.0",
+          "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "EKDSBelgeGerekenTakipDVO",
+      "domain": "hasta-kabul",
+      "direction": "output",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 188,
+          "section": "Tablo 4.1.22.c - EKDSBelgeGerekenTakipDVO",
+          "confidence": "extracted"
+        }
+      ],
+      "fields": [
+        {
+          "name": "siraNo",
+          "displayName": "Sira Numarasi",
+          "type": "integer",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Row number of the document-required verification (s.188)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "dogrulananTCKimlikNo",
+          "displayName": "Dogrulanan Tc Kimlik No",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "T.C. identity number of the verified patient (s.188). Guide-verbatim column name - Tablo 4.1.22.c spells it with \"TCKimlikNo\" while the sibling verification-detail table Tablo 4.1.21.c (s.186) spells the same concept \"dogrulananTckNo\".",
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "dogrulamaSaati",
+          "displayName": "Dogrulama Saati",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Time of day the verification was made (s.188); the schema has no time type, so the guide's String stays a string",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "dogrulamaTarihi",
+          "displayName": "Dogrulama Tarihi",
+          "type": "date",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Verification date (s.188)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "araciTCKimlikNo",
+          "displayName": "Araci Tc Kimlik No",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Intermediate person T.C. identity number (s.188). Guide-verbatim column name - Tablo 4.1.22.c spells it with \"TCKimlikNo\" while Tablo 4.1.21.c (s.186) writes \"araciTckNo\" for the same concept.",
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "dogrulayanTCKimlikNo",
+          "displayName": "Dogrulayan Tc Kimlik No",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "T.C. identity number of the person who performed the verification (s.188). Guide-verbatim column name with \"TCKimlikNo\"; Tablo 4.1.21.c (s.186) carries no counterpart column.",
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "dogrulamaYontemi",
+          "displayName": "EKDS Dogrulama Yontemi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "EKDS verification method applied (s.188); the response table publishes no value list for this column, so it is not bound to the request-side ekds-yontem-gerekce enum",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "brans",
+          "displayName": "Brans",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Branch of the admission the verification belongs to (s.188)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "takipReceteNo",
+          "displayName": "Takip No / Recete No",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Takip or prescription number associated with the verification (s.188)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "evrakID",
+          "displayName": "Evrak Referans No Bilgisi",
+          "type": "integer",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Period document reference number of the facility that was queried (s.188); echoes the request's evrakID",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "bkdsBelgeYuklendi",
+          "displayName": "EKDS Belge Yuklenme Durumu",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Whether the mandatory EKDS document of a physically performed verification has been uploaded (s.188). The guide publishes no code list for this column, so it stays an opaque string. Guide-verbatim column name - it carries the bkds prefix inside an EKDS method.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "sonucKodu",
+          "displayName": "Sonuc Kodu",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Per-row result code; 0000 means the row is error-free, any other value is an error (s.188)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "sonucMesaji",
+          "displayName": "Sonuc Mesaji",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Per-row result explanation; on error the reason is given here (s.188)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 188,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.13.0",
           "deprecatedIn": null
         }
       ],
