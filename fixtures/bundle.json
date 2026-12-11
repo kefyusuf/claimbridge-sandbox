@@ -1,6 +1,6 @@
 {
-  "specVersion": "0.14.0",
-  "generatedAt": "2026-12-11T16:36:12.069Z",
+  "specVersion": "0.15.0",
+  "generatedAt": "2026-12-11T17:25:09.846Z",
   "sources": [
     {
       "id": "medula-hastane-guide-2026-06-17",
@@ -36046,10 +36046,57 @@
           "fetchedAt": "2026-11-15",
           "page": 165,
           "section": "Tablo 4.1.2.b - TakipDVO",
-          "confidence": "extracted"
+          "confidence": "extracted",
+          "notes": "Table spans pages 165-168 (28 columns). Completed in 0.15.0 with the 21 columns the registry had been missing. Three parameter names are the guide's own spellings and are kept verbatim - proviyonTipi, fatutaIptalHakki and HastaBilgileri."
         }
       ],
       "fields": [
+        {
+          "name": "sonucKodu",
+          "displayName": "Sonuc Kodu",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": 4,
+          "description": "Result code of the tracking read; 0000 means the read succeeded, any other value is an error (s.165)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 165,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "sonucMesaji",
+          "displayName": "Sonuc Mesaji",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Result explanation; on error the reason is given here (s.165)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 165,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
         {
           "name": "takipNo",
           "displayName": "Takip Numarasi",
@@ -36097,6 +36144,144 @@
           "deprecatedIn": null
         },
         {
+          "name": "takipTarihi",
+          "displayName": "Takip Tarihi",
+          "type": "date",
+          "enumRef": null,
+          "required": false,
+          "length": 10,
+          "description": "Date the takip was taken, dd.MM.yyyy format (s.165)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 165,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "kayitTarihi",
+          "displayName": "Kayit Tarihi",
+          "type": "date",
+          "enumRef": null,
+          "required": false,
+          "length": 10,
+          "description": "Date the takip was registered in the GSS system, dd.MM.yyyy format (s.165)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 165,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "tesisKodu",
+          "displayName": "Tesis Kodu",
+          "type": "integer",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Code of the healthcare facility that created the takip (s.165)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 165,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "bransKodu",
+          "displayName": "Brans Kodu",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": 4,
+          "description": "Branch code of the service (s.165). Verification correction - String(4) in the guide.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 165,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": null,
+          "deprecatedIn": null
+        },
+        {
+          "name": "donorTCKimlikNo",
+          "displayName": "Donor Tc Kimlik No",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": 11,
+          "description": "T.C. identity number of the donor (s.165). Synthetic placeholders only.",
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 165,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "hastaBasvuruNo",
+          "displayName": "Hasta Basvuru Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Patient application number this tracking record belongs to.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 165,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": null,
+          "deprecatedIn": null
+        },
+        {
           "name": "takipTipi",
           "displayName": "Takip Tipi",
           "type": "enum",
@@ -36104,7 +36289,7 @@
           "codeSystem": null,
           "required": true,
           "length": 1,
-          "description": "Tracking record type (s.157, Tablo 4.1.1.a; mirrored in TakipDVO context s.166).",
+          "description": "Tracking record type (s.157, Tablo 4.1.1.a). The TakipDVO table (Tablo 4.1.2.b, s.165) prints only ten of the eleven values - no C (Kurum Sevkli); the binding follows the complete Tablo 4.1.1.a list.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -36114,10 +36299,41 @@
               "guideVersion": "3.1.1",
               "page": 157,
               "confidence": "extracted"
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 165,
+              "confidence": "extracted"
             }
           ],
           "conditionalRequired": [],
           "introducedIn": null,
+          "deprecatedIn": null
+        },
+        {
+          "name": "tedaviTuru",
+          "displayName": "Tedavi Turu",
+          "type": "enum",
+          "enumRef": "tedavi-turu",
+          "codeSystem": null,
+          "required": false,
+          "length": 1,
+          "description": "Treatment setting - A Ayakta Tedavi, Y Yatarak Tedavi, G Gunubirlik Tedavi (s.166)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 166,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
           "deprecatedIn": null
         },
         {
@@ -36145,36 +36361,14 @@
           "deprecatedIn": null
         },
         {
-          "name": "hastaBasvuruNo",
-          "displayName": "Hasta Basvuru Numarasi",
-          "type": "string",
-          "enumRef": null,
-          "required": true,
-          "length": null,
-          "description": "Patient application number this tracking record belongs to.",
-          "sensitive": false,
-          "syntheticOnlyRecommended": true,
-          "sourceRefs": [
-            {
-              "id": "medula-hastane-guide-3-1-1-2026-10-19",
-              "sourceType": "official-guide",
-              "guideVersion": "3.1.1",
-              "page": 165,
-              "confidence": "extracted"
-            }
-          ],
-          "conditionalRequired": [],
-          "introducedIn": null,
-          "deprecatedIn": null
-        },
-        {
-          "name": "bransKodu",
-          "displayName": "Brans Kodu",
-          "type": "string",
-          "enumRef": null,
-          "required": true,
-          "length": 4,
-          "description": "Branch code of the service (s.165). Verification correction - String(4) in the guide.",
+          "name": "proviyonTipi",
+          "displayName": "Provizyon Tipi",
+          "type": "enum",
+          "enumRef": "provizyon-tipi",
+          "codeSystem": null,
+          "required": false,
+          "length": 1,
+          "description": "Provision type of the takip (s.166). Guide-verbatim parameter name - the table prints proviyonTipi while the guide's Tablo 4.1.1.a spells the same concept provizyonTipi. The table prints only the first six of the sixteen provizyon-tipi codes (N, I, A, T, V, M); the binding follows the complete Tablo 4.1.1.a list.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -36182,12 +36376,314 @@
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
               "sourceType": "official-guide",
               "guideVersion": "3.1.1",
-              "page": 165,
+              "page": 166,
               "confidence": "extracted"
             }
           ],
           "conditionalRequired": [],
-          "introducedIn": null,
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "HastaBilgileri",
+          "displayName": "Hasta Bilgileri",
+          "type": "object",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "The patient's information registered in the GSS system (HastaBilgileriDVO, Tablo 4.1.1.c, s.162). Guide-verbatim parameter name - the table prints HastaBilgileri with a capital H, while Tablo 4.1.1.b (s.161) spells the same composite hastaBilgileri. Synthetic placeholders only.",
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 166,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "tedaviTipi",
+          "displayName": "Tedavi Tipi",
+          "type": "enum",
+          "enumRef": "tedavi-tipi",
+          "codeSystem": null,
+          "required": false,
+          "length": 1,
+          "description": "Treatment type - 0 Normal Sorgu, 1 Diyaliz, 2 Fiziksel tedavi ve rehabilitasyon, ... 22 Pulmoner Rehabilitasyon Tedavisi (s.166-167)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 166,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "faturaTeslimNo",
+          "displayName": "Fatura Teslim No",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Delivery number of the invoice the takip was invoiced under; returned only when the takip has been invoiced (s.167)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 167,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "sevkDurumu",
+          "displayName": "Sevk Durumu",
+          "type": "enum",
+          "enumRef": "evet-hayir",
+          "codeSystem": null,
+          "required": false,
+          "length": 1,
+          "description": "Whether a referral was declared for the takip - E (sevk bildirimi yapilmis) or H (sevk bildirimi yapilmamis) (s.167); bound to the shared E/H list",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 167,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "yeniDoganDogumTarihi",
+          "displayName": "Yeni Dogan Dogum Tarihi",
+          "type": "date",
+          "enumRef": null,
+          "required": false,
+          "length": 10,
+          "description": "Date of birth of the newborn, when the inpatient stay is for a newborn (s.167)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 167,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "yeniDoganCocukSiraNo",
+          "displayName": "Yeni Dogan Cocuk Sira No",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Newborn child sequence number, when the inpatient stay is for a newborn (s.167)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 167,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "istisnaiHal",
+          "displayName": "Istisnai Hal",
+          "type": "enum",
+          "enumRef": "istisnai-hal",
+          "codeSystem": null,
+          "required": false,
+          "length": 1,
+          "description": "Exceptional-case state, filled when the provision type is an exceptional case (s.167). The table prints no value list here; bound to the istisnai-hal list of Tablo 4.1.1.a (s.157-158).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 167,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "fatutaIptalHakki",
+          "displayName": "Fatura Iptal Hakki",
+          "type": "integer",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Remaining invoice-cancellation right for the takip (s.167). Guide-verbatim parameter name - the guide's parameter-name column prints fatutaIptalHakki while the column's own description reads \"Fatura iptal hakkı\"; the regular spelling would be faturaIptalHakki.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 167,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "faturaTarihi",
+          "displayName": "Fatura Tarihi",
+          "type": "date",
+          "enumRef": null,
+          "required": false,
+          "length": 10,
+          "description": "Invoice date of the takip (s.167)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 167,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "hastaTelefon",
+          "displayName": "Hasta Telefon Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": 10,
+          "description": "Patient phone number (s.167). Synthetic placeholders only.",
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 167,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "hastaAdres",
+          "displayName": "Hasta Adres",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Patient address (s.167). Synthetic placeholders only.",
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 167,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "kurumSevkTalepNo",
+          "displayName": "Kurum Sevk Talep No",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Request number printed on the \"e-MALULIYET SEVK FORMU\" issued by the provincial directorate / social security centre (s.167)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 167,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "maluliyetSevkTarihi",
+          "displayName": "Maluliyet Sevk Tarihi",
+          "type": "date",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Referral date printed on the \"e-MALULIYET SEVK FORMU\" issued by the provincial directorate / social security centre (s.167); the table prints String without a length",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 167,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.15.0",
           "deprecatedIn": null
         },
         {
@@ -37243,7 +37739,7 @@
           "page": 164,
           "section": "Tablo 4.1.2.a - TakipOkuGirisDVO",
           "confidence": "extracted",
-          "notes": "Table spans pages 164-165; text extraction truncated one row boundary. Fields saglikTesisKodu (Evet), takipNo, and ktsHbysKodu (Evet, s.165) are verified from the visible table rows."
+          "notes": "Table spans pages 164-165. Fields saglikTesisKodu (Evet), takipNo, yeniTedaviTipi (Hayir) and ktsHbysKodu (Evet, s.165) are verified from the table rows; yeniTedaviTipi was recovered in 0.15.0."
         }
       ],
       "fields": [
@@ -37292,6 +37788,34 @@
           ],
           "conditionalRequired": [],
           "introducedIn": "0.2.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "yeniTedaviTipi",
+          "displayName": "Yeni Tedavi Tipi",
+          "type": "integer",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "New treatment type, used when the method that changes the treatment type is called (UpdateTedaviTipi, 4.1.9, which reuses this input DVO) (s.165). The guide prints the type as \"İntager\" and publishes no value list in this table; the values are tedaviTipi codes.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 165,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [
+            {
+              "condition": "UpdateTedaviTipi call (method that changes the treatment type)",
+              "note": "guide - used when the related method is called to change the treatment type (s.165)"
+            }
+          ],
+          "introducedIn": "0.15.0",
           "deprecatedIn": null
         },
         {
