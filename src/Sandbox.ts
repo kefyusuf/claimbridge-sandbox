@@ -92,7 +92,7 @@ export class Sandbox {
     //    name in `reads` must exist as an entity (service records and takips
     //    cannot be read or cancelled before they are created).
     const readError = this.checkReadPreconditions(method);
-    if (readError) return readError;
+    if (readError) return this.cancellationRows(method, request, readError);
 
     // 4. Simulate timeout when the request flags it (service-timeout scenario).
     if (request["simulateTimeout"] === true) {
@@ -219,6 +219,37 @@ export class Sandbox {
     return null;
   }
 
+  /**
+   * Tablo 4.3.2.c (s.243-244): when invoices cannot be cancelled, the
+   * response carries one FaturaIptalHataliKayitDVO row per delivery number.
+   * The sandbox cancels all-or-nothing, so the rows appear when none of the
+   * requested invoices exists.
+   */
+  private cancellationRows(
+    method: Method,
+    request: Record<string, unknown>,
+    error: CallResult,
+  ): CallResult {
+    if (method["id"] !== "medula.hastane.fatura-kayit.fatura-iptal") {
+      return error;
+    }
+    const numbers = request["faturaTeslimNo"];
+    const requested = Array.isArray(numbers)
+      ? numbers
+      : numbers === undefined || numbers === null
+        ? []
+        : [numbers];
+    if (requested.length === 0) return error;
+    return {
+      ...error,
+      hataliKayitlar: requested.map((faturaTeslimNo) => ({
+        hataKodu: error.sonucKodu,
+        hataMesaji: error.sonucMesaji,
+        faturaTeslimNo,
+      })),
+    };
+  }
+
   private buildSuccessResponse(
     method: Method,
     request: Record<string, unknown>,
@@ -279,6 +310,8 @@ export class Sandbox {
       response["hataliKayitlar"] = [];
       const rows = this.registeredIslemler(request);
       response["islemBilgileri"] = rows;
+      // The invoice echoes these lines back as its IslemDetayDVO rows.
+      this.state.record("serviceLines", { rows });
       // Consumers (identifier adoption) read the top-level field; keep it
       // consistent with the composed rows when service lines exist.
       const last = (
@@ -447,6 +480,25 @@ export class Sandbox {
       // every column of the table, composed from the admission and invoice
       // snapshots and the generated identifiers.
       Object.assign(response, this.takipRecord(method, request));
+    }
+    if (outputDvo === "FaturaCevapDVO") {
+      // Tablo 4.3.1.b (s.241): a saved invoice carries no erroneous record,
+      // and its detail is one FaturaDetayDVO row per takip (Tablo 4.3.1.e)
+      // with the registered service lines as IslemDetayDVO rows (4.3.1.f).
+      // The sandbox has no pricing engine: the GSS-calculated amounts are 0.
+      response["hataliKayitlar"] = [];
+      const lines = (this.state.snapshot("serviceLines")["rows"] ??
+        []) as Array<Record<string, unknown>>;
+      response["faturaDetaylari"] = [
+        {
+          takipNo: this.state.identifiers.get("takipNo") ?? null,
+          takipToplamTutar: 0,
+          islemDetaylari: lines.map((line) => ({
+            islemSiraNo: line["islemSiraNo"] ?? null,
+            islemTutari: 0,
+          })),
+        },
+      ];
     }
     this.composeFromOutputDvo(method, request, response);
     return response;
