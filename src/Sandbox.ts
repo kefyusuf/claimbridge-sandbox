@@ -378,6 +378,30 @@ export class Sandbox {
         },
       ];
     }
+    if (outputDvo === "EKDSBelgeGerekenTakipCevapDVO") {
+      // Tablo 4.1.22.c (s.188): one sample document-required row — evrakID
+      // echoes the queried period document, the identity columns stay
+      // synthetic and each row carries its own result pair.
+      response["ekdsBelgeGerekenTakipDVO"] = [
+        {
+          siraNo: 1,
+          dogrulananTCKimlikNo: "SYNTHETIC_TC_000000001",
+          dogrulamaSaati: "10:30",
+          dogrulamaTarihi: "01.12.2026",
+          araciTCKimlikNo: "SYNTHETIC_TC_000000002",
+          dogrulayanTCKimlikNo: "SYNTHETIC_TC_000000003",
+          dogrulamaYontemi: "SYNTHETIC_EKDS_YONTEMI",
+          brans: "1",
+          takipReceteNo:
+            this.state.identifiers.get("takipNo") ?? "SYNTHETIC_TAKIPNO_000001",
+          evrakID:
+            typeof request["evrakID"] === "number" ? request["evrakID"] : null,
+          bkdsBelgeYuklendi: "SYNTHETIC_EKDS_BELGE_DURUMU",
+          sonucKodu: "0000",
+          sonucMesaji: "Islem basari ile tamamlandi.",
+        },
+      ];
+    }
     this.composeFromOutputDvo(method, request, response);
     return response;
   }
