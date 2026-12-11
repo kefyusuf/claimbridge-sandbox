@@ -234,6 +234,43 @@ export class Sandbox {
           hastaBasvuruNo: basvuruNo,
         },
       ];
+      // Tablo 4.1.1.c (s.162-164): the patient composite — enum-bound
+      // columns echo the request, name columns stay synthetic.
+      const echo = (key: string): unknown => {
+        const value = request[key];
+        return typeof value === "string" || typeof value === "number"
+          ? value
+          : null;
+      };
+      response["hastaBilgileri"] = {
+        tcKimlikNo: echo("hastaTCKimlikNo"),
+        ad: "SYNTHETIC_AD",
+        soyad: "SYNTHETIC_SOYAD",
+        cinsiyet: "E",
+        dogumTarihi: "01.01.1990",
+        sigortaliTuru: echo("sigortaliTuru"),
+        devredilenKurum: echo("devredilenKurum"),
+        katilimPayindanMuaf: "H",
+        kapsamAdi: "SYNTHETIC_KAPSAM_ADI",
+        ilaveUcrettenMuaf: "H",
+      };
+      // Tablo 4.1.1.b.1 (s.161): the latest forensic / traffic-accident /
+      // work-accident provision — one row when this request carries a case
+      // date, none for a plain admission.
+      response["sigortaliAdliGecmisi"] =
+        typeof request["vakaTarihi"] === "string"
+          ? [
+              {
+                tckNo: echo("hastaTCKimlikNo"),
+                provTipi: echo("provizyonTipi"),
+                provTarihi: echo("provizyonTarihi"),
+                vakaTarihi: echo("vakaTarihi"),
+                plakaNo: echo("plakaNo"),
+                vakaIl: echo("vakaIl"),
+                vakaIlce: echo("vakaIlce"),
+              },
+            ]
+          : [];
     }
     if (outputDvo === "HizmetKayitCevapDVO") {
       response["hataliKayitlar"] = [];
