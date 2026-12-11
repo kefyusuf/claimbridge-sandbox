@@ -4,6 +4,10 @@
  * The spec's `creates` lists mix both; this class separates them
  * by convention (entity names are known workflow artifacts, identifier
  * names are generated values like hastaBasvuruNo).
+ *
+ * A third store, `snapshots`, keeps the request of the calls a later read
+ * echoes back (the admission for the tracking read, the invoice for the
+ * invoice date) — a read has no other source for what the caller submitted.
  */
 
 export const IDENTIFIER_NAMES: ReadonlySet<string> = new Set([
@@ -29,6 +33,18 @@ let globalIdentifierCounter = 0;
 export class EpisodeState {
   readonly entities: Map<string, string> = new Map();
   readonly identifiers: Map<string, string> = new Map();
+  /** Submitted requests keyed by composite (`admission`, `invoice`). */
+  readonly snapshots: Map<string, Record<string, unknown>> = new Map();
+
+  /** Keeps the request of a call a later read echoes back. */
+  record(key: string, request: Record<string, unknown>): void {
+    this.snapshots.set(key, { ...request });
+  }
+
+  /** The kept request of a composite — empty when the call was not made. */
+  snapshot(key: string): Record<string, unknown> {
+    return this.snapshots.get(key) ?? {};
+  }
 
   applyCreates(creates: string[], generates: string[]): void {
     for (const name of creates) {

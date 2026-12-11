@@ -130,6 +130,20 @@ function invoiced(): Admitted & { invoice: Record<string, unknown> } {
   return { ...env, invoice };
 }
 
+/**
+ * Every guide column, plus only the sandbox's request echo — the facility
+ * code the caller sent, which is not a column of the table (its own column
+ * is tesisKodu).
+ */
+function expectGuideColumns(result: Record<string, unknown>): void {
+  for (const name of GUIDE_COLUMNS) {
+    expect(name in result, name).toBe(true);
+  }
+  expect(
+    Object.keys(result).filter((key) => !GUIDE_COLUMNS.includes(key)),
+  ).toEqual(["saglikTesisKodu"]);
+}
+
 let port: number;
 let close: () => Promise<void>;
 
@@ -165,7 +179,7 @@ describe("tracking read composite (G64)", () => {
     const { sandbox, read } = admitted();
     const result = sandbox.call(READ, read);
     expect(result["sonucKodu"]).toBe("0000");
-    expect(Object.keys(result).sort()).toEqual([...GUIDE_COLUMNS].sort());
+    expectGuideColumns(result);
   });
 
   it("echoes the admission on the tracking record", () => {
@@ -257,7 +271,7 @@ describe("tracking read composite (G64)", () => {
     const { sandbox, read } = admitted();
     const update = sandbox.call(UPDATE, { ...read, yeniTedaviTipi: 1 });
     expect(update["sonucKodu"]).toBe("0000");
-    expect(Object.keys(update).sort()).toEqual([...GUIDE_COLUMNS].sort());
+    expectGuideColumns(update);
     expect(update["tedaviTipi"]).toBe("1");
     // The record keeps the new treatment type for later reads.
     expect(sandbox.call(READ, read)["tedaviTipi"]).toBe("1");
@@ -291,6 +305,6 @@ describe("tracking read composite (G64)", () => {
       ktsHbysKodu: "SYNTHETIC_HBYS_001",
     });
     expect(result["sonucKodu"]).toBe("0000");
-    expect(Object.keys(result).sort()).toEqual([...GUIDE_COLUMNS].sort());
+    expectGuideColumns(result);
   });
 });

@@ -43,6 +43,17 @@ const PRECONDITION_CODES: Record<string, Record<string, CallResult>> = {
   },
 };
 
+/**
+ * Methods whose submitted request a later read echoes back: the value
+ * names the snapshot the episode keeps of the call (EpisodeState).
+ */
+const SNAPSHOT_METHODS: Record<string, string> = {
+  "medula.hastane.hasta-kabul.hasta-kabul": "admission",
+  "medula.hastane.fatura-kayit.fatura-kayit": "invoice",
+};
+
+const TAKIP_UPDATE = "medula.hastane.hasta-kabul.update-tedavi-tipi";
+
 export class Sandbox {
   private bundle: Bundle;
   private state: EpisodeState;
@@ -91,8 +102,11 @@ export class Sandbox {
       };
     }
 
-    // 5. Apply workflow state effects.
+    // 5. Apply workflow state effects and keep the request when a later
+    //    read echoes it back.
     this.applyEffects(method);
+    const snapshotKey = SNAPSHOT_METHODS[methodId];
+    if (snapshotKey) this.state.record(snapshotKey, request);
 
     // 6. Build the success response from the generated identifiers.
     return this.buildSuccessResponse(method, request);
@@ -236,27 +250,16 @@ export class Sandbox {
       ];
       // Tablo 4.1.1.c (s.162-164): the patient composite — enum-bound
       // columns echo the request, name columns stay synthetic.
+      response["hastaBilgileri"] = this.patientComposite(request);
+      // Tablo 4.1.1.b.1 (s.161): the latest forensic / traffic-accident /
+      // work-accident provision — one row when this request carries a case
+      // date, none for a plain admission; its columns echo the request.
       const echo = (key: string): unknown => {
         const value = request[key];
         return typeof value === "string" || typeof value === "number"
           ? value
           : null;
       };
-      response["hastaBilgileri"] = {
-        tcKimlikNo: echo("hastaTCKimlikNo"),
-        ad: "SYNTHETIC_AD",
-        soyad: "SYNTHETIC_SOYAD",
-        cinsiyet: "E",
-        dogumTarihi: "01.01.1990",
-        sigortaliTuru: echo("sigortaliTuru"),
-        devredilenKurum: echo("devredilenKurum"),
-        katilimPayindanMuaf: "H",
-        kapsamAdi: "SYNTHETIC_KAPSAM_ADI",
-        ilaveUcrettenMuaf: "H",
-      };
-      // Tablo 4.1.1.b.1 (s.161): the latest forensic / traffic-accident /
-      // work-accident provision — one row when this request carries a case
-      // date, none for a plain admission.
       response["sigortaliAdliGecmisi"] =
         typeof request["vakaTarihi"] === "string"
           ? [
@@ -439,8 +442,114 @@ export class Sandbox {
         },
       ];
     }
+    if (outputDvo === "TakipDVO") {
+      // Tablo 4.1.2.b (s.165-168): the tracking record of the episode —
+      // every column of the table, composed from the admission and invoice
+      // snapshots and the generated identifiers.
+      Object.assign(response, this.takipRecord(method, request));
+    }
     this.composeFromOutputDvo(method, request, response);
     return response;
+  }
+
+  /**
+   * Tablo 4.1.1.c (s.162-164): the patient composite, from the admission
+   * request — enum-bound columns echo it, name columns stay synthetic.
+   */
+  private patientComposite(
+    admission: Record<string, unknown>,
+  ): Record<string, unknown> {
+    const echo = (key: string): unknown => {
+      const value = admission[key];
+      return typeof value === "string" || typeof value === "number"
+        ? value
+        : null;
+    };
+    return {
+      tcKimlikNo: echo("hastaTCKimlikNo"),
+      ad: "SYNTHETIC_AD",
+      soyad: "SYNTHETIC_SOYAD",
+      cinsiyet: "E",
+      dogumTarihi: "01.01.1990",
+      sigortaliTuru: echo("sigortaliTuru"),
+      devredilenKurum: echo("devredilenKurum"),
+      katilimPayindanMuaf: "H",
+      kapsamAdi: "SYNTHETIC_KAPSAM_ADI",
+      ilaveUcrettenMuaf: "H",
+    };
+  }
+
+  /**
+   * Tablo 4.1.2.b (s.165-168): the tracking record the read and the
+   * treatment-type update (4.1.9) return. The code and date columns echo
+   * the admission request, the invoice columns fill once the episode is
+   * invoiced, and the contact columns stay synthetic. The result pair,
+   * takipNo, hastaBasvuruNo and the faturaTeslimNo identifier are already
+   * on the response when this composes.
+   */
+  private takipRecord(
+    method: Method,
+    request: Record<string, unknown>,
+  ): Record<string, unknown> {
+    let admission = this.state.snapshot("admission");
+    // 4.1.9: only the update sends a new treatment type on the read input.
+    const yeni = request["yeniTedaviTipi"];
+    if (
+      method["id"] === TAKIP_UPDATE &&
+      (typeof yeni === "number" || typeof yeni === "string")
+    ) {
+      admission = { ...admission, tedaviTipi: String(yeni) };
+      this.state.record("admission", admission);
+    }
+    const text = (source: Record<string, unknown>, key: string) => {
+      const value = source[key];
+      return typeof value === "string" || typeof value === "number"
+        ? String(value)
+        : null;
+    };
+    const invoiced = this.state.identifiers.has("faturaTeslimNo");
+    const newborn = admission["yeniDoganBilgisi"];
+    const newbornRow =
+      newborn !== null && typeof newborn === "object" && !Array.isArray(newborn)
+        ? (newborn as Record<string, unknown>)
+        : {};
+    const admissionTesis = admission["saglikTesisKodu"];
+    const requestTesis = request["saglikTesisKodu"];
+    return {
+      ilkTakipNo: null,
+      takipTarihi: text(admission, "provizyonTarihi"),
+      kayitTarihi: text(admission, "provizyonTarihi"),
+      tesisKodu:
+        typeof admissionTesis === "number"
+          ? admissionTesis
+          : typeof requestTesis === "number"
+            ? requestTesis
+            : null,
+      bransKodu: text(admission, "bransKodu") ?? "SYNTHETIC_BRANSKODU",
+      donorTCKimlikNo: text(admission, "donorTCKimlikNo"),
+      takipTipi: text(admission, "takipTipi") ?? "N",
+      tedaviTuru: text(admission, "tedaviTuru"),
+      // 0 = payment not queried, 1 = queried — invoiced episodes only.
+      takipDurumu: invoiced ? "1" : "0",
+      proviyonTipi: text(admission, "provizyonTipi"),
+      HastaBilgileri: this.patientComposite(admission),
+      tedaviTipi: text(admission, "tedaviTipi"),
+      faturaTeslimNo: this.state.identifiers.get("faturaTeslimNo") ?? null,
+      sevkDurumu: "H",
+      yeniDoganDogumTarihi: text(newbornRow, "dogumTarihi"),
+      yeniDoganCocukSiraNo: text(newbornRow, "cocukSira"),
+      istisnaiHal: text(admission, "istisnaiHal"),
+      fatutaIptalHakki: invoiced ? 1 : null,
+      faturaTarihi: invoiced
+        ? text(this.state.snapshot("invoice"), "faturaTarihi")
+        : null,
+      // String(10) per the guide — ten zeros, never a real subscriber number.
+      hastaTelefon: text(admission, "hastaTelefon") ?? "0000000000",
+      hastaAdres: text(admission, "hastaAdres") ?? "SYNTHETIC_ADRES",
+      kurumSevkTalepNo: text(admission, "kurumSevkTalepNo"),
+      maluliyetSevkTarihi: text(admission, "maluliyetSevkTarihi"),
+      ekdsYontemGerekce: text(admission, "ekdsYontemGerekce"),
+    };
   }
 
   /** HizmetKayitGirisDVO's service-line arrays (guide §4.1.2.a). */
