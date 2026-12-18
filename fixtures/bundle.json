@@ -1,6 +1,6 @@
 {
-  "specVersion": "0.16.0",
-  "generatedAt": "2026-12-11T18:17:55.272Z",
+  "specVersion": "0.17.0",
+  "generatedAt": "2026-12-18T18:23:07.239Z",
   "sources": [
     {
       "id": "medula-hastane-guide-2026-06-17",
@@ -4157,7 +4157,7 @@
           "codeSystem": null,
           "required": true,
           "length": 1,
-          "description": "Euroscore risk code (s.191); codes 0-3 in the euroscore registry enum.",
+          "description": "Euroscore risk code (s.191); codes 0-3 in the euroscore registry enum. Guide prints this name as \"Euroscore\" (capital E, Tablo 4.2.1.c); the registry keeps the lowercase spelling.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -4328,9 +4328,9 @@
           "type": "string",
           "enumRef": null,
           "codeSystem": null,
-          "required": true,
+          "required": false,
           "length": 10,
-          "description": "Return-to-work or control date, \"dd.mm.yyyy\" (s.260).",
+          "description": "Return-to-work or control date, \"dd.mm.yyyy\" (s.259). The guide marks it \"hayır\" and makes it mandatory only while the hospital stay continues (yatisDevam H).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -4342,7 +4342,12 @@
               "confidence": "extracted"
             }
           ],
-          "conditionalRequired": [],
+          "conditionalRequired": [
+            {
+              "condition": "yatisDevam is H - the hospital stay continues",
+              "note": "guide - \"Yatış devam H ise zorunlu alan\" (Tablo 4.4.1.f, s.259)"
+            }
+          ],
           "introducedIn": "0.5.0",
           "deprecatedIn": null
         },
@@ -5018,7 +5023,7 @@
           "enumRef": null,
           "required": false,
           "length": null,
-          "description": "Verification records (BKDSDogrulamaDetayDVO[], Tablo 4.1.21.c), expanded as a registry entity (s.186)",
+          "description": "Verification records (BKDSDogrulamaDetayDVO[], Tablo 4.1.21.c), expanded as a registry entity (s.186). Guide prints this name as \"BKDSDogrulamaDetayDVO\" (the type, in capitals, in the name column); the registry keeps its camelCase family.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -6976,7 +6981,7 @@
           "codeSystem": null,
           "required": true,
           "length": 1,
-          "description": "V/Y/B (s.313).",
+          "description": "V/Y/B (s.313). Guide prints this name as \"periferikSensoryalNöropati\" with an ö (Tablo 4.6.1.d); the registry carries the ASCII spelling.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -7120,7 +7125,7 @@
           "codeSystem": null,
           "required": true,
           "length": 1,
-          "description": "Pump presence; the guide's parameter name carries the Turkish capital İ (İnsulinPompasi) — preserved verbatim (s.314).",
+          "description": "Pump presence (s.314). Guide prints this name as \"İnsulinPompasi\" with a capital İ (Tablo 4.6.1.d); the registry carries the ASCII camelCase spelling.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -8132,7 +8137,7 @@
           "codeSystem": null,
           "required": true,
           "length": 1,
-          "description": "V/Y/B (s.313).",
+          "description": "V/Y/B (s.313). Guide prints this name as \"periferikSensoryalNöropati\" with an ö (Tablo 4.6.1.c); the registry carries the ASCII spelling.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -8276,7 +8281,7 @@
           "codeSystem": null,
           "required": true,
           "length": 1,
-          "description": "Pump presence; the guide's parameter name carries the Turkish capital İ (İnsulinPompasi) — preserved verbatim (s.314).",
+          "description": "Pump presence (s.314). Guide prints this name as \"İnsulinPompasi\" with a capital İ (Tablo 4.6.1.c); the registry carries the ASCII camelCase spelling.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -9901,7 +9906,7 @@
           "enumRef": null,
           "required": false,
           "length": null,
-          "description": "Admissions that require an EKDS (Elektronik Kimlik Doğrulanma Sistemi, s.14) document, as EKDSBelgeGerekenTakipDVO rows (Tablo 4.1.22.c, s.188). The guide prints this response table with the caption \"Tablo – 4.1.23.b\" (s.186) - a caption typo for 4.1.22.b.",
+          "description": "Admissions that require an EKDS (Elektronik Kimlik Doğrulanma Sistemi, s.14) document, as EKDSBelgeGerekenTakipDVO rows (Tablo 4.1.22.c, s.188). The guide prints this response table with the caption \"Tablo – 4.1.23.b\" (s.186) - a caption typo for 4.1.22.b. Guide prints this name as \"EKDSBelgeGerekenTakipDVO\" (the type, in capitals, in the name column); the registry keeps its camelCase family.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -17022,8 +17027,8 @@
           "enumRef": "odeme-sorgu-durum",
           "codeSystem": null,
           "required": false,
-          "length": 1,
-          "description": "Payment-inquiry state of the registered services (s.238); codes 0-6 and X.",
+          "length": null,
+          "description": "Payment-inquiry state of the registered services (s.238); codes 0-6 and X. The guide prints no length for the column (N/A, Tablo 4.2.2.c).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -20417,7 +20422,7 @@
           "codeSystem": null,
           "required": true,
           "length": null,
-          "description": "Six-value report type list (s.340).",
+          "description": "Six-value report type list (s.340). The guide leaves the Gerekli cell blank for this row in all five prints of the table (Tablo 4.9.5.b.1-4.9.9.b.1); the registry keeps it required - the type is what selects the report object that applies.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -20439,9 +20444,9 @@
           "type": "object",
           "enumRef": null,
           "codeSystem": null,
-          "required": false,
+          "required": true,
           "length": null,
-          "description": "Populated per report type; shape Tablo 4.9.1.c (MaluliyetRaporDVO) — §4.9 composite, deferred to G45c-b.",
+          "description": "Disability report object; shape Tablo 4.9.1.c (MaluliyetRaporDVO, this registry). Tablo 4.9.7.c marks the column Evet (s.343) - the only print of the table that flags it; the others leave the cell blank. In practice the object is filled for the report types that carry one.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -20463,9 +20468,9 @@
           "type": "object",
           "enumRef": null,
           "codeSystem": null,
-          "required": false,
+          "required": true,
           "length": null,
-          "description": "Populated per report type; shape Tablo 4.9.1.g (EngellilikRaporDVO) — §4.9 composite, deferred to G45c-b.",
+          "description": "Disability (engellilik) report object; shape Tablo 4.9.1.g (EngellilikRaporDVO, this registry). Tablo 4.9.7.c marks the column Evet (s.343) - the only print of the table that flags it; the others leave the cell blank. In practice the object is filled for the report types that carry one.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -20489,7 +20494,7 @@
           "codeSystem": null,
           "required": false,
           "length": null,
-          "description": "Populated per report type; shape Tablo 4.9.1.j (TibbiGereklilikRaporDVO) — §4.9 composite, deferred to G45c-b.",
+          "description": "Medical-necessity report object; shape Tablo 4.9.1.j (TibbiGereklilikRaporDVO, this registry). The guide leaves the Gerekli cell blank for this row in every print of the table.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -21545,7 +21550,7 @@
           "codeSystem": null,
           "required": false,
           "length": 20,
-          "description": "Health-board report date (s.255; parameter name row-wrapped in the guide).",
+          "description": "Health-board report date (s.255; parameter name row-wrapped in the guide). Guide prints this name as \"SaglikKuruluRaporTarihi\" (capital S, Tablo 4.4.1.c); the registry keeps the lowercase spelling.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -22289,7 +22294,7 @@
           "codeSystem": null,
           "required": true,
           "length": null,
-          "description": "Diagnoses; item shape Tablo 4.4.1.u (TaniBilgisiDVO, hizmet-kayit group); parameter name capitalized (Tanilar) in the guide (s.277).",
+          "description": "Diagnoses; item shape Tablo 4.4.1.u (TaniBilgisiDVO, hizmet-kayit group) (s.277). Guide prints this name as \"Tanilar\" (capital T); the registry keeps the lowercase spelling.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -25982,14 +25987,14 @@
           "deprecatedIn": null
         },
         {
-          "name": "majistralHamMaddeKodu",
+          "name": "majistralHamMadde",
           "displayName": "Majistral Ham Madde Kodu",
           "type": "enum",
           "enumRef": "majistral-ham-madde",
           "codeSystem": null,
           "required": true,
           "length": null,
-          "description": "Raw-material code (guide declares Integer; semantically a coded value) - codes 1-620 in the majistral-ham-madde registry enum (s.201)",
+          "description": "Raw-material code (guide declares int; semantically a coded value) - codes 1-620 in the majistral-ham-madde registry enum (s.201). The parameter is \"majistralHamMadde\"; \"kodu\" belongs to the guide's plain-language column (\"Majistral Ham madde kodu\", Tablo 4.2.1.f.1.1) - the registry had appended it to the name until the attribute audit (v0.17.0).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -26035,7 +26040,7 @@
           "enumRef": "ham-madde-birimi",
           "codeSystem": null,
           "required": true,
-          "length": null,
+          "length": 1,
           "description": "Raw-material unit - 1 Gram / 2 Miligram (s.201)",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
@@ -27025,7 +27030,7 @@
           "codeSystem": null,
           "required": true,
           "length": null,
-          "description": "Board members; item shape Tablo 4.9.1.f (ImzaliDoktorBilgisiDVO, this registry) (s.331).",
+          "description": "Board members; item shape Tablo 4.9.1.f (ImzaliDoktorBilgisiDVO, this registry) (s.331). Guide prints this name as \"Üyeler\" - the Turkish word itself, capital Ü; the registry carries the ASCII spelling, wire name to be confirmed against a WSDL.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -30183,8 +30188,8 @@
           "type": "string",
           "enumRef": null,
           "required": true,
-          "length": null,
-          "description": "Result code; 0000 means success, any other value is an error.",
+          "length": 4,
+          "description": "Result code; 0000 means success, any other value is an error. The guide prints the length 4 (Tablo 4.1.1.b, s.161).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -31251,7 +31256,7 @@
           "codeSystem": null,
           "required": false,
           "length": null,
-          "description": "EKDS verification method justification codes; Integer[] in the guide, modeled as an array of ekds-yontem-gerekce codes (s.167, changelog s.13).",
+          "description": "EKDS verification method justification codes (s.160, changelog s.13). The guide prints the column as Integer[] - a list of codes - while this registry carries one ekds-yontem-gerekce code: an array cannot bind an enum, so the cardinality stays open until a WSDL settles it.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -32269,7 +32274,7 @@
           "codeSystem": null,
           "required": false,
           "length": 255,
-          "description": "Clinical diagnosis (s.265; parameter name row-wrapped in the guide).",
+          "description": "Clinical diagnosis (s.265; parameter name row-wrapped in the guide). Guide prints this name as \"klinikTanı\" with a dotless ı (Tablo 4.4.1.k); the registry carries the ASCII spelling.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -33291,7 +33296,7 @@
           "codeSystem": null,
           "required": true,
           "length": null,
-          "description": "Warning message (s.340).",
+          "description": "Warning message (s.340). Tablo 4.9.5.b marks the column Evet; the guide leaves the Gerekli cell blank for this row in Tablo 4.9.6.b and 4.9.7.b - a blank is not a \"Hayır\", so the registry keeps the flag.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -33313,9 +33318,9 @@
           "type": "array",
           "enumRef": null,
           "codeSystem": null,
-          "required": false,
+          "required": true,
           "length": null,
-          "description": "Signed reports; item shape ImzaliRaporDVO (this registry) (s.340).",
+          "description": "Signed reports; item shape ImzaliRaporDVO (this registry) (s.340). Tablo 4.9.7.b marks the column Evet (s.343) - the only print of the table that flags it; Tablo 4.9.5.b and 4.9.6.b leave the cell blank.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -37136,7 +37141,7 @@
           "codeSystem": null,
           "required": false,
           "length": null,
-          "description": "EKDS verification method justification codes; Integer[] in the guide, modeled as an array of ekds-yontem-gerekce codes (s.167, changelog s.13).",
+          "description": "EKDS verification method justification codes (s.167, changelog s.13). The guide prints the column as Integer[] - a list of codes - while this registry carries one ekds-yontem-gerekce code: an array cannot bind an enum, so the cardinality stays open until a WSDL settles it.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -37227,14 +37232,14 @@
           "deprecatedIn": null
         },
         {
-          "name": "grupEgitimSayisi",
+          "name": "grupEgitimiSayisi",
           "displayName": "Grup Egitim Sayisi",
           "type": "integer",
           "enumRef": null,
           "codeSystem": null,
           "required": true,
           "length": null,
-          "description": "Group DM education count (s.319).",
+          "description": "Group DM education count (s.319). The guide prints the parameter as \"grupEgitimiSayisi\"; the registry had dropped an \"i\" until the attribute audit (v0.17.0).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -39810,7 +39815,7 @@
           "codeSystem": null,
           "required": false,
           "length": null,
-          "description": "Intensive-care level (s.301).",
+          "description": "Intensive-care level (s.301). Guide prints this name as \"Seviye\" (capital S, Tablo 4.5.13.c); the registry keeps the lowercase spelling.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -40630,7 +40635,7 @@
           "enumRef": null,
           "required": false,
           "length": null,
-          "description": "Green-card patient referral rows as YesilKartliHastaSevkBilgileriDVO (Tablo 4.1.12.c, s.176)",
+          "description": "Green-card patient referral rows as YesilKartliHastaSevkBilgileriDVO (Tablo 4.1.12.c, s.176). Tablo 4.1.12.b prints no parameter name for this column: its name cell carries the type with its brackets (\"YesilKartliHastaSevkBilgileriDVO[]Bkz. Tablo 4.1.11.c\") and its type cell says String - the brackets and the reference decide. Guide prints this name as \"YesilKartliHastaSevkBilgileriDVO\" (capital Y); the registry keeps its lowercase yesilKart family.",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -40653,7 +40658,7 @@
           "enumRef": null,
           "required": false,
           "length": null,
-          "description": "Patient information (HastaBilgileriDVO, Tablo 4.1.1.c, s.176)",
+          "description": "Patient information (HastaBilgileriDVO, Tablo 4.1.1.c, s.176). Tablo 4.1.12.b prints no parameter name for this column: its name cell carries the type (\"HastaBilgileriDVO Bkz. Tablo 4.1.1.c\") and its type cell says String - the reference decides. Guide prints this name as \"HastaBilgileriDVO\" (capital H); the registry keeps its lowercase hastaBilgileri family.",
           "sensitive": true,
           "syntheticOnlyRecommended": true,
           "sourceRefs": [
