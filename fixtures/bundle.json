@@ -1,6 +1,6 @@
 {
-  "specVersion": "0.18.0",
-  "generatedAt": "2026-12-25T15:29:11.993Z",
+  "specVersion": "0.19.0",
+  "generatedAt": "2026-12-25T20:31:36.284Z",
   "sources": [
     {
       "id": "medula-hastane-guide-2026-06-17",
@@ -11452,6 +11452,78 @@
           "deprecatedIn": null
         },
         {
+          "name": "muracaatTarihi",
+          "displayName": "Muracaat Tarihi",
+          "type": "date",
+          "enumRef": null,
+          "codeSystem": null,
+          "required": true,
+          "length": 10,
+          "description": "Application (muracaat) date, dd.MM.yyyy (s.333).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 333,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.19.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "raporTarihi",
+          "displayName": "Rapor Tarihi",
+          "type": "date",
+          "enumRef": null,
+          "codeSystem": null,
+          "required": true,
+          "length": 10,
+          "description": "Report date, dd.MM.yyyy (s.333).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 333,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.19.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "raporBitisTarihi",
+          "displayName": "Rapor Bitis Tarihi",
+          "type": "date",
+          "enumRef": null,
+          "codeSystem": null,
+          "required": true,
+          "length": 10,
+          "description": "Report end date, dd.MM.yyyy (s.333).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 333,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.19.0",
+          "deprecatedIn": null
+        },
+        {
           "name": "raporNo",
           "displayName": "Rapor No",
           "type": "string",
@@ -11981,6 +12053,31 @@
         }
       ],
       "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "page": 333,
+          "confidence": "extracted",
+          "section": "Tablo 4.9.1.g - EngellilikRaporDVO (ilk kisim)",
+          "notes": "Completed in 0.19.0 against edition 3.1.1 (thirty columns). The muracaatTarihi, raporTarihi and raporBitisTarihi columns - printed between takipNo and raporNo on s.333 - had been missing."
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "page": 334,
+          "confidence": "extracted",
+          "section": "Tablo 4.9.1.g - EngellilikRaporDVO (devam)"
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "page": 335,
+          "confidence": "extracted",
+          "section": "Tablo 4.9.1.g - EngellilikRaporDVO (devam)"
+        },
         {
           "id": "medula-hastane-guide-3-1-1-2026-10-19",
           "sourceType": "official-guide",
@@ -22910,7 +23007,7 @@
           "codeSystem": null,
           "required": false,
           "length": null,
-          "description": "Co-payment records; the guide uses the TYPE name as the PARAMETER name here — preserved verbatim; item shape Tablo 4.5.7.c (KatilimPayiDVO, this registry) (s.294).",
+          "description": "Co-payment records; the guide uses the TYPE name as the PARAMETER name here — preserved verbatim. The plain-language cell reads \"Katılım Payı alınan işlemler array olarak gönderilir\" — \"islemler\" is its wrapped tail, not a column — and the type cell prints String[] while the rows are Tablo 4.5.7.c (KatilimPayiDVO, this registry) (s.294).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -22928,6 +23025,23 @@
         }
       ],
       "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "page": 293,
+          "confidence": "extracted",
+          "section": "Tablo 4.5.7.b - KatilimPayiCevapDVO (ilk kisim)",
+          "notes": "Checked in 0.19.0 against the rendered page (four columns, none missing). The last field audit candidate of this table, \"islemler\", was the wrapped tail of the KatilimPayiDVO row's plain-language cell: the parameter name cell prints the row type."
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "page": 294,
+          "confidence": "extracted",
+          "section": "Tablo 4.5.7.b - KatilimPayiCevapDVO (devam)"
+        },
         {
           "id": "medula-hastane-guide-3-1-1-2026-10-19",
           "sourceType": "official-guide",
@@ -23371,7 +23485,17 @@
           "guideVersion": "3.1.1",
           "fetchedAt": "2026-11-15",
           "page": 183,
-          "section": "Tablo 4.1.19.b - KemikIligiIslemDuzeltmeCevapDVO",
+          "section": "Tablo 4.1.19.b - KemikIligiIslemDuzeltmeCevapDVO (ilk kisim)",
+          "confidence": "extracted",
+          "notes": "Completed in 0.19.0 against edition 3.1.1 (seven columns, in the guide's order). The islemKodu column had been missing, and the result pair - printed on s.184 - stood before the columns the guide prints first."
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 184,
+          "section": "Tablo 4.1.19.b - KemikIligiIslemDuzeltmeCevapDVO (devam)",
           "confidence": "extracted"
         }
       ],
@@ -23406,7 +23530,7 @@
           "enumRef": null,
           "required": false,
           "length": null,
-          "description": "Date of the corrected admission (continues on s.184 with the result fields) (s.183)",
+          "description": "Date of the corrected admission (s.183)",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -23423,13 +23547,14 @@
           "deprecatedIn": null
         },
         {
-          "name": "sonucKodu",
-          "displayName": "Sonuc Kodu",
+          "name": "islemKodu",
+          "displayName": "Sut Islem Kodu",
           "type": "string",
           "enumRef": null,
-          "required": true,
+          "codeSystem": "SUT",
+          "required": false,
           "length": null,
-          "description": "Result code; 0000 means success (standard result pattern) (s.183)",
+          "description": "SUT operation code of the procedure being corrected - the old code, echoed by the response. The guide prints no length (N/A). Its description column repeats the new code's wording (\"Planlanan isleme ait Sut islem kodu\"); Tablo 4.1.19.a names the column \"Degistirilecek isleme ait Sut Islem Kodu\" (s.184).",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -23437,35 +23562,12 @@
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
               "sourceType": "official-guide",
               "guideVersion": "3.1.1",
-              "page": 183,
+              "page": 184,
               "confidence": "extracted"
             }
           ],
           "conditionalRequired": [],
-          "introducedIn": "0.2.0",
-          "deprecatedIn": null
-        },
-        {
-          "name": "sonucMesaji",
-          "displayName": "Sonuc Mesaji",
-          "type": "string",
-          "enumRef": null,
-          "required": true,
-          "length": null,
-          "description": "Result explanation (standard result pattern) (s.183)",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
-          "sourceRefs": [
-            {
-              "id": "medula-hastane-guide-3-1-1-2026-10-19",
-              "sourceType": "official-guide",
-              "guideVersion": "3.1.1",
-              "page": 183,
-              "confidence": "extracted"
-            }
-          ],
-          "conditionalRequired": [],
-          "introducedIn": "0.2.0",
+          "introducedIn": "0.19.0",
           "deprecatedIn": null
         },
         {
@@ -23500,6 +23602,52 @@
           "required": false,
           "length": null,
           "description": "Notification number of the registered admission (s.184)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 184,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.2.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "sonucKodu",
+          "displayName": "Sonuc Kodu",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Result code; 0000 means success (standard result pattern) (s.184)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 184,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.2.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "sonucMesaji",
+          "displayName": "Sonuc Mesaji",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Result explanation (standard result pattern) (s.184)",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
