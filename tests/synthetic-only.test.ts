@@ -11,10 +11,9 @@ type Field = Record<string, unknown>;
 
 const fields = (): Array<[string, Field]> =>
   bundle.dvos.flatMap((d: Record<string, unknown>) =>
-    ((d["fields"] as Array<Record<string, unknown>>) ?? []).map((f) => [
-      String(d["id"]),
-      f as Field,
-    ]),
+    ((d["fields"] as Array<Record<string, unknown>>) ?? []).map(
+      (f) => [String(d["id"]), f as Field] as [string, Field],
+    ),
   );
 
 const description = (dvoId: string, name: string): string => {
