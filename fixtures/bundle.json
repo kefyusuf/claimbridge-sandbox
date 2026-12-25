@@ -1,6 +1,6 @@
 {
-  "specVersion": "0.17.0",
-  "generatedAt": "2026-12-18T18:23:07.239Z",
+  "specVersion": "0.18.0",
+  "generatedAt": "2026-12-25T15:29:11.993Z",
   "sources": [
     {
       "id": "medula-hastane-guide-2026-06-17",
@@ -8775,6 +8775,16 @@
           "page": 194,
           "section": "Tablo 4.2.1.e - DisBilgisiDVO (devam)",
           "confidence": "extracted"
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 195,
+          "section": "Tablo 4.2.1.e - DisBilgisiDVO (devam)",
+          "confidence": "extracted",
+          "notes": "Completed in 0.18.0 against edition 3.1.1 (twenty-five columns): the ozelDurum, disTaahhutNo, cokluOzelDurum and raporTakipNo columns were recovered, and ayniFarkliKesi is bound to the enum its five printed values match (the list had been cut in extraction)."
         }
       ],
       "fields": [
@@ -9242,11 +9252,12 @@
         {
           "name": "ayniFarkliKesi",
           "displayName": "Kesi Bilgisi",
-          "type": "string",
-          "enumRef": null,
+          "type": "enum",
+          "enumRef": "ayni-farkli-kesi",
+          "codeSystem": null,
           "required": false,
           "length": 1,
-          "description": "Incision/session relation; values diverge from the ameliyat table (cut in extraction, s.194) (s.194)",
+          "description": "Incision/session relation; codes 1-5 match the ayni-farkli-kesi enum (s.194)",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -9260,6 +9271,103 @@
           ],
           "conditionalRequired": [],
           "introducedIn": "0.2.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "ozelDurum",
+          "displayName": "Ozel Durum",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": 1,
+          "description": "Special condition code, Tablo 5.1 OzelDurumVO (s.194)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 194,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.18.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "disTaahhutNo",
+          "displayName": "Dis Taahhut Numarasi",
+          "type": "integer",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Commitment (taahhut) number of a denture procedure (s.194). The guide marks the row \"Hayır.\" and states the column becomes mandatory once the system goes live for denture procedures that have a commitment record.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 194,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [
+            {
+              "condition": "denture (dis protez) procedures with a commitment record, once the system goes live",
+              "note": "guide - \"Taahhut kaydi yapilan dis protez islemleri icin sistem devreye alindiktan sonra zorunlu olacaktir\" (s.194)"
+            }
+          ],
+          "introducedIn": "0.18.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "cokluOzelDurum",
+          "displayName": "Coklu Ozel Durum",
+          "type": "array",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Multiple special-condition codes (s.194)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 194,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.18.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "raporTakipNo",
+          "displayName": "Rapor Takip Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Report tracking number (s.195)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 195,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.18.0",
           "deprecatedIn": null
         }
       ],
@@ -15970,6 +16078,29 @@
           ],
           "conditionalRequired": [],
           "introducedIn": "0.2.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "yatakKodu",
+          "displayName": "Yatak Kodu",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": 15,
+          "description": "Bed code (s.234)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 234,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.18.0",
           "deprecatedIn": null
         }
       ],
@@ -26161,6 +26292,34 @@
           "deprecatedIn": null
         },
         {
+          "name": "preparatAdet",
+          "displayName": "Preparat Adedi",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": 4,
+          "description": "Preparation quantity (s.199)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 199,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [
+            {
+              "condition": "preparatTuru is 3 (Bolunmus tozlar) or 4 (Sert kapsul ve pastiller)",
+              "note": "guide marks this field required in that case (s.199) - \"*Preparat Turu : 3, 4 ise Preparat Adet zorunlu\""
+            }
+          ],
+          "introducedIn": "0.18.0",
+          "deprecatedIn": null
+        },
+        {
           "name": "ambalajTuru",
           "displayName": "Ambalaj Turu",
           "type": "enum",
@@ -35364,7 +35523,8 @@
           "fetchedAt": "2026-11-15",
           "page": 227,
           "section": "Tablo 4.2.1.j - TahlilBilgisiDVO (ilk kisim)",
-          "confidence": "extracted"
+          "confidence": "extracted",
+          "notes": "Completed in 0.18.0 against edition 3.1.1 (fourteen columns). The quantity column is registered guide-verbatim as \"Adet\" (capital A, s.227) and tahlilSonuclari (TahlilSonucDVO[], s.227-228) had been missing. The tahlilTipi, birim, sagSol, ayniFarkliKesi and aciklama rows belong to Tablo 4.2.1.j.1 and moved to TahlilSonucDVO."
         },
         {
           "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -35540,6 +35700,29 @@
           "deprecatedIn": null
         },
         {
+          "name": "Adet",
+          "displayName": "Adet",
+          "type": "integer",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Quantity of the lab test (s.227). The guide prints the parameter with a capital first letter (\"Adet\", Tablo 4.2.1.j) while sibling tables print \"adet\"; the registry keeps the guide's print (page map, section E).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 227,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.18.0",
+          "deprecatedIn": null
+        },
+        {
           "name": "ozelDurum",
           "displayName": "Ozel Durum",
           "type": "string",
@@ -35560,6 +35743,34 @@
           ],
           "conditionalRequired": [],
           "introducedIn": "0.2.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "tahlilSonuclari",
+          "displayName": "Tahlil Sonuclari",
+          "type": "array",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "The results of the lab tests, TahlilSonucDVO rows (Tablo 4.2.1.j.1, s.228-231). The guide's Gerekli cell prints a condition, not a flag.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 227,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [
+            {
+              "condition": "tedaviTuru is \"yatarak tedavi\" (inpatient), or \"ayaktan tedavi\" (outpatient) with an EK10C or molecular genetics procedure",
+              "note": "guide - \"tedaviTuru 'yatarak tedavi' olanlarda ve tedavi turu 'ayaktan tedavi' olup EK10C veya molekuler genetik islemi olanlarda Evet\" (s.227-228)"
+            }
+          ],
+          "introducedIn": "0.18.0",
           "deprecatedIn": null
         },
         {
@@ -35653,6 +35864,99 @@
           "conditionalRequired": [],
           "introducedIn": "0.2.0",
           "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "TahlilSonucDVO",
+      "domain": "hizmet-kayit",
+      "direction": "input",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 228,
+          "section": "Tablo 4.2.1.j.1 - TahlilSonucDVO (ilk kisim)",
+          "confidence": "extracted",
+          "notes": "Completed in 0.18.0 against edition 3.1.1. Tablo 4.2.1.j.1 runs from s.228 to s.231; its tahlilTipi, birim, sagSol, ayniFarkliKesi and aciklama rows had been registered since v0.2.0 on the parent TahlilBilgisiDVO (Tablo 4.2.1.j). The DVO is a row of TahlilBilgisiDVO.tahlilSonuclari, so it is an input composite (it had been registered as output)."
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 229,
+          "section": "Tablo 4.2.1.j.1 - TahlilSonucDVO (devam)",
+          "confidence": "extracted"
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 230,
+          "section": "Tablo 4.2.1.j.1 - TahlilSonucDVO (devam)",
+          "confidence": "extracted"
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 231,
+          "section": "Tablo 4.2.1.j.1 - TahlilSonucDVO (devam)",
+          "confidence": "extracted"
+        }
+      ],
+      "fields": [
+        {
+          "name": "islemSiraNo",
+          "displayName": "Islem Sira Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": 15,
+          "description": "Sequence number of the saved service (s.228). The guide marks the row Evet while its description says the value is null when registering - Medula fills it after the save and returns it in the response.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 228,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.2.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "sonuc",
+          "displayName": "Sonuc",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": 15,
+          "description": "Lab result value; must be +, - or a numeric value (s.228)",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 228,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.2.0",
+          "deprecatedIn": null
         },
         {
           "name": "tahlilTipi",
@@ -35662,7 +35966,7 @@
           "codeSystem": null,
           "required": true,
           "length": 6,
-          "description": "Lab-type code - codes 0, HEM102-121, IDR102-128, KGAZ01-17, OGTT01-08 in the tahlil-tipi registry enum",
+          "description": "Lab-type code of the result - codes 0, HEM102-121, IDR102-128, KGAZ01-17, OGTT01-08 in the tahlil-tipi registry enum (s.229-231)",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -35685,7 +35989,7 @@
           "enumRef": null,
           "required": true,
           "length": 15,
-          "description": "Result unit (s.231)",
+          "description": "Unit of the result (s.231)",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -35732,7 +36036,7 @@
           "codeSystem": null,
           "required": false,
           "length": 1,
-          "description": "Incision/session relation; codes 1-5 match the ayni-farkli-kesi enum (s.231)",
+          "description": "Incision/session relation; codes 1-5 match the ayni-farkli-kesi enum. This table words codes 4 and 5 as \"farkli branş\" where the enum's labels (Tablo 4.2.1.c) say \"farkli klinik kod\" (s.231)",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -35755,7 +36059,7 @@
           "enumRef": null,
           "required": false,
           "length": null,
-          "description": "Lab description (s.231)",
+          "description": "Lab result description; the guide prints no description for the column (s.231)",
           "sensitive": false,
           "syntheticOnlyRecommended": false,
           "sourceRefs": [
@@ -35764,71 +36068,6 @@
               "sourceType": "official-guide",
               "guideVersion": "3.1.1",
               "page": 231,
-              "confidence": "extracted"
-            }
-          ],
-          "conditionalRequired": [],
-          "introducedIn": "0.2.0",
-          "deprecatedIn": null
-        }
-      ],
-      "status": "reviewed"
-    },
-    {
-      "id": "TahlilSonucDVO",
-      "domain": "hizmet-kayit",
-      "direction": "output",
-      "sourceRefs": [
-        {
-          "id": "medula-hastane-guide-3-1-1-2026-10-19",
-          "sourceType": "official-guide",
-          "guideVersion": "3.1.1",
-          "fetchedAt": "2026-11-15",
-          "page": 228,
-          "section": "Tablo 4.2.1.j.1 - TahlilSonucDVO",
-          "confidence": "extracted"
-        }
-      ],
-      "fields": [
-        {
-          "name": "islemSiraNo",
-          "displayName": "Islem Sira Numarasi",
-          "type": "string",
-          "enumRef": null,
-          "required": true,
-          "length": 15,
-          "description": "Sequence number; null-on-input pattern while registering (s.228)",
-          "sensitive": false,
-          "syntheticOnlyRecommended": true,
-          "sourceRefs": [
-            {
-              "id": "medula-hastane-guide-3-1-1-2026-10-19",
-              "sourceType": "official-guide",
-              "guideVersion": "3.1.1",
-              "page": 228,
-              "confidence": "extracted"
-            }
-          ],
-          "conditionalRequired": [],
-          "introducedIn": "0.2.0",
-          "deprecatedIn": null
-        },
-        {
-          "name": "sonuc",
-          "displayName": "Sonuc",
-          "type": "string",
-          "enumRef": null,
-          "required": true,
-          "length": 15,
-          "description": "Lab result value; must be +, - or a numeric value (s.228)",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
-          "sourceRefs": [
-            {
-              "id": "medula-hastane-guide-3-1-1-2026-10-19",
-              "sourceType": "official-guide",
-              "guideVersion": "3.1.1",
-              "page": 228,
               "confidence": "extracted"
             }
           ],
