@@ -12,14 +12,14 @@ beforeAll(() => {
 
 describe("bundle loader (sandbox M0)", () => {
   it("loads the spec bundle with all seven collections", () => {
-    expect(bundle.specVersion).toBe("0.19.1");
+    expect(bundle.specVersion).toBe("0.20.0");
     expect(bundle.services).toHaveLength(9);
-    expect(bundle.methods).toHaveLength(77);
-    expect(bundle.dvos).toHaveLength(227);
-    expect(bundle.enums).toHaveLength(81);
-    expect(bundle.rules).toHaveLength(7);
-    expect(bundle.workflows).toHaveLength(4);
-    expect(bundle.scenarios).toHaveLength(9);
+    expect(bundle.methods).toHaveLength(80);
+    expect(bundle.dvos).toHaveLength(235);
+    expect(bundle.enums).toHaveLength(82);
+    expect(bundle.rules).toHaveLength(8);
+    expect(bundle.workflows).toHaveLength(5);
+    expect(bundle.scenarios).toHaveLength(13);
   });
 
   it("carries the corrected code lists from spec v0.11.0 (G54)", () => {
