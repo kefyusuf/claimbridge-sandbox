@@ -1,6 +1,6 @@
 {
-  "specVersion": "0.20.0",
-  "generatedAt": "2026-12-31T22:35:51.730Z",
+  "specVersion": "0.20.1",
+  "generatedAt": "2027-01-01T15:18:48.149Z",
   "sources": [
     {
       "id": "medula-hastane-guide-2026-06-17",
@@ -9788,8 +9788,8 @@
           "required": false,
           "length": 30,
           "description": "Searched physician first name (s.284).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -9812,8 +9812,8 @@
           "required": false,
           "length": 30,
           "description": "Searched physician last name (s.285).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -9974,8 +9974,8 @@
           "required": false,
           "length": 50,
           "description": "Physician first name (s.272).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -9998,8 +9998,8 @@
           "required": false,
           "length": 50,
           "description": "Physician last name (s.272).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -10088,8 +10088,8 @@
           "required": false,
           "length": 30,
           "description": "Physician first name (s.285).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -10112,8 +10112,8 @@
           "required": false,
           "length": 30,
           "description": "Physician last name (s.285).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -20548,8 +20548,8 @@
           "required": false,
           "length": null,
           "description": "Physician first name (s.333).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -20572,8 +20572,8 @@
           "required": false,
           "length": null,
           "description": "Physician last name (s.333).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -24696,8 +24696,8 @@
           "required": true,
           "length": 11,
           "description": "Patient T.C. identity number (s.184)",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -35340,8 +35340,8 @@
           "required": true,
           "length": null,
           "description": "Address district name; must match a district of the plate-coded province or the record fails (s.323).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -35364,8 +35364,8 @@
           "required": true,
           "length": 6,
           "description": "Postal code (s.323).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -35388,8 +35388,8 @@
           "required": true,
           "length": 50,
           "description": "Street name (s.323).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -35412,8 +35412,8 @@
           "required": true,
           "length": 15,
           "description": "Outer door number (s.323).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -35436,8 +35436,8 @@
           "required": true,
           "length": 15,
           "description": "Inner door number (s.323).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -35460,8 +35460,8 @@
           "required": true,
           "length": 10,
           "description": "Phone number (s.323).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -35484,8 +35484,8 @@
           "required": false,
           "length": 50,
           "description": "E-mail address (s.323).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -35508,8 +35508,8 @@
           "required": true,
           "length": 30,
           "description": "Committed person's first name (s.323).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -35532,8 +35532,8 @@
           "required": true,
           "length": 30,
           "description": "Committed person's last name (s.323).",
-          "sensitive": false,
-          "syntheticOnlyRecommended": false,
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
               "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -42177,7 +42177,7 @@
           "required": true,
           "length": null,
           "description": "Patient TCK number (s.176)",
-          "sensitive": false,
+          "sensitive": true,
           "syntheticOnlyRecommended": true,
           "sourceRefs": [
             {
@@ -51092,16 +51092,16 @@
         "saglikTesisKodu": 1,
         "takipNo": "SYNTHETIC_TAKIPNO_000001",
         "taahhut": {
-          "hastaTCKimlikNo": "10000000001",
+          "hastaTCKimlikNo": "SYNTHETIC_TC_000000001",
           "adressIlPlaka": 34,
-          "adressIlce": "Kadikoy",
-          "adressPostaKodu": "34710",
-          "adressCaddeSokak": "Bagdat Caddesi",
-          "adressDisKapiNo": "12",
-          "adressIcKapiNo": "3",
-          "adressTelefon": "5320000000",
-          "taahhutAlanAd": "Mehmet",
-          "taahhutAlanSoyad": "Yilmaz"
+          "adressIlce": "SYNTHETIC_ILCE_000001",
+          "adressPostaKodu": "SYNTHETIC_POSTAKODU_000001",
+          "adressCaddeSokak": "SYNTHETIC_ADRES_000001",
+          "adressDisKapiNo": "SYNTHETIC_KAPINO_000001",
+          "adressIcKapiNo": "SYNTHETIC_ICKAPINO_000001",
+          "adressTelefon": "SYNTHETIC_TELEFON_000001",
+          "taahhutAlanAd": "SYNTHETIC_AD_000001",
+          "taahhutAlanSoyad": "SYNTHETIC_SOYAD_000001"
         },
         "taahhutDiss": [
           {
@@ -51150,7 +51150,7 @@
       },
       "request": {
         "saglikTesisKodu": 1,
-        "hastaTCK": "10000000001",
+        "hastaTCK": "SYNTHETIC_TC_000000001",
         "baslangicTarihi": "01.01.2026",
         "bitisTarihi": "01.03.2026",
         "sevkDurumu": "E",
