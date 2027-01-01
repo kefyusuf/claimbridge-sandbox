@@ -19,7 +19,7 @@ afterAll(async () => {
 
 const ADMISSION_REQUEST: Record<string, unknown> = {
   saglikTesisKodu: 1,
-  hastaTCKimlikNo: "10000000001",
+  hastaTCKimlikNo: "SYNTHETIC_TC_000000001",
   sigortaliTuru: "1",
   devredilenKurum: "1",
   provizyonTarihi: "2026-11-21",
@@ -88,7 +88,7 @@ describe("sandbox serves the post-v0.5 groups over http (G48)", () => {
       "medula.hastane.takip-formu.takip-formu-oku",
       {
         saglikTesisKodu: 1,
-        tcKimlikNo: "10000000001",
+        tcKimlikNo: "SYNTHETIC_TC_000000001",
       },
     );
     expect(oku["sonucKodu"]).toBe("0000");
@@ -123,7 +123,7 @@ describe("sandbox serves the post-v0.5 groups over http (G48)", () => {
     const result = await call(
       sessionId,
       "medula.hastane.imzali-rapor.onay-bekleyen-rapor-sorgu",
-      { saglikTesisKodu: 1, doktorTcKimlikNo: "10000000001" },
+      { saglikTesisKodu: 1, doktorTcKimlikNo: "SYNTHETIC_TC_000000001" },
     );
     expect(result["sonucKodu"]).toBe("0000");
     expect(Array.isArray(result["raporBilgileri"])).toBe(true);
@@ -138,16 +138,16 @@ describe("sandbox serves the post-v0.5 groups over http (G48)", () => {
         saglikTesisKodu: 1,
         takipNo: "SYNTHETIC_TAKIPNO_000001",
         taahhut: {
-          hastaTCKimlikNo: "10000000001",
+          hastaTCKimlikNo: "SYNTHETIC_TC_000000001",
           adressIlPlaka: 34,
-          adressIlce: "Kadikoy",
-          adressPostaKodu: "34710",
-          adressCaddeSokak: "Bagdat Caddesi",
-          adressDisKapiNo: "12",
-          adressIcKapiNo: "3",
-          adressTelefon: "5320000000",
-          taahhutAlanAd: "Mehmet",
-          taahhutAlanSoyad: "Yilmaz",
+          adressIlce: "SYNTHETIC_ILCE_000001",
+          adressPostaKodu: "SYNTHETIC_POSTAKODU_000001",
+          adressCaddeSokak: "SYNTHETIC_ADRES_000001",
+          adressDisKapiNo: "SYNTHETIC_KAPINO_000001",
+          adressIcKapiNo: "SYNTHETIC_ICKAPINO_000001",
+          adressTelefon: "SYNTHETIC_TELEFON_000001",
+          taahhutAlanAd: "SYNTHETIC_AD_000001",
+          taahhutAlanSoyad: "SYNTHETIC_SOYAD_000001",
         },
         taahhutDiss: [{ sutKodu: "404060", disNo: 11 }],
       },
@@ -162,7 +162,7 @@ describe("sandbox serves the post-v0.5 groups over http (G48)", () => {
       "medula.hastane.yardimci-islemler.takip-ara",
       {
         saglikTesisKodu: 1,
-        hastaTCK: "10000000001",
+        hastaTCK: "SYNTHETIC_TC_000000001",
         baslangicTarihi: "01.01.2026",
         bitisTarihi: "01.03.2026",
         sevkDurumu: "E",

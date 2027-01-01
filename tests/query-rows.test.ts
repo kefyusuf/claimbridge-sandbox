@@ -44,20 +44,20 @@ describe("query result rows (G60)", () => {
   it("returns the bone-marrow admission rows for a TC query (s.187)", () => {
     const sandbox = new Sandbox(loadBundle(BUNDLE), new EpisodeState());
     const result = sandbox.call(KEMIK_SORGU, {
-      tcNo: "10000000001",
+      tcNo: "SYNTHETIC_TC_000000001",
       tesisKodu: 1,
     });
     expect(result["sonucKodu"]).toBe("0000");
     const rows = result["kemikIligiCevapDVO"] as Array<Record<string, unknown>>;
     expect(rows).toHaveLength(1);
-    expect(rows[0]?.["hastaTcNo"]).toBe("10000000001");
+    expect(rows[0]?.["hastaTcNo"]).toBe("SYNTHETIC_TC_000000001");
     expect(rows[0]?.["bildirimNo"]).toBeTruthy();
   });
 
   it("returns the referral rows for the green-card query (s.176)", () => {
     const sandbox = new Sandbox(loadBundle(BUNDLE), new EpisodeState());
     const result = sandbox.call(YESIL_KART, {
-      hastaTCKNo: "10000000001",
+      hastaTCKNo: "SYNTHETIC_TC_000000001",
       tesisKodu: 1,
     });
     expect(result["sonucKodu"]).toBe("0000");

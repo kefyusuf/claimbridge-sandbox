@@ -9,7 +9,7 @@ const TAKIP_FORMU_KAYDET = "medula.hastane.takip-formu.takip-formu-kaydet";
 const DIS_TAAHHUT_KAYDET = "medula.hastane.taahhut.dis-taahhut-kaydet";
 
 const DIABET_FORMU = {
-  doktorTcKimlikNo: "10000000001",
+  doktorTcKimlikNo: "SYNTHETIC_TC_000000001",
   takipNo: "SYNTHETIC_FORM_SKIP",
   hipoglisemiSikligi: "0",
 };
@@ -35,16 +35,16 @@ describe("post-v0.5 composite enrichment (G55)", () => {
       saglikTesisKodu: 1,
       takipNo: "SYNTHETIC_TAKIPNO_000001",
       taahhut: {
-        hastaTCKimlikNo: "10000000001",
+        hastaTCKimlikNo: "SYNTHETIC_TC_000000001",
         adressIlPlaka: 34,
-        adressIlce: "Kadikoy",
-        adressPostaKodu: "34710",
-        adressCaddeSokak: "Bagdat Caddesi",
-        adressDisKapiNo: "12",
-        adressIcKapiNo: "3",
-        adressTelefon: "5320000000",
-        taahhutAlanAd: "Mehmet",
-        taahhutAlanSoyad: "Yilmaz",
+        adressIlce: "SYNTHETIC_ILCE_000001",
+        adressPostaKodu: "SYNTHETIC_POSTAKODU_000001",
+        adressCaddeSokak: "SYNTHETIC_ADRES_000001",
+        adressDisKapiNo: "SYNTHETIC_KAPINO_000001",
+        adressIcKapiNo: "SYNTHETIC_ICKAPINO_000001",
+        adressTelefon: "SYNTHETIC_TELEFON_000001",
+        taahhutAlanAd: "SYNTHETIC_AD_000001",
+        taahhutAlanSoyad: "SYNTHETIC_SOYAD_000001",
       },
       taahhutDiss: [{ sutKodu: "404010", disNo: 11 }],
     });

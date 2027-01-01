@@ -53,7 +53,7 @@ describe("search result rows (G58)", () => {
   it("returns a sample tracking row for takip-ara (s.286)", () => {
     const sandbox = new Sandbox(loadBundle(BUNDLE), new EpisodeState());
     const result = sandbox.call(TAKIP_ARA, {
-      hastaTCK: "10000000001",
+      hastaTCK: "SYNTHETIC_TC_000000001",
       baslangicTarihi: "01.11.2026",
       bitisTarihi: "01.12.2026",
       sevkDurumu: "E",

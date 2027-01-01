@@ -12,7 +12,7 @@ beforeAll(() => {
 
 describe("bundle loader (sandbox M0)", () => {
   it("loads the spec bundle with all seven collections", () => {
-    expect(bundle.specVersion).toBe("0.20.0");
+    expect(bundle.specVersion).toBe("0.20.1");
     expect(bundle.services).toHaveLength(9);
     expect(bundle.methods).toHaveLength(80);
     expect(bundle.dvos).toHaveLength(235);
