@@ -252,9 +252,9 @@ export class Sandbox {
    * unit-tracked materials. The confirmation is all-or-nothing: every
    * requested (takip, service line) must be registered, otherwise nothing
    * is confirmed and one failed-service row per missing line is returned
-   * (Tablo 4.2.1.n, s.247). A cancellation names a notification number
+   * (Tablo 4.2.1.n, s.235). A cancellation names a notification number
    * only; when two registered lines share it, the notification was sent
-   * with another service line and cannot be cancelled yet (0966, s.43) —
+   * with another service line and cannot be cancelled yet (0966, s.44) —
    * the message names the second line, the one the request does not
    * describe.
    */
@@ -350,9 +350,9 @@ export class Sandbox {
   }
 
   /**
-   * Tablo 4.2.6.b (s.248-249): one row per unit-tracked material of the
+   * Tablo 4.2.5.c (s.248): one row per unit-tracked material of the
    * patient — the identity column echoes the queried tckNo and the state
-   * column reads E once confirmed (Tablo 4.2.6.a). With nothing registered
+   * column reads E once confirmed, H otherwise. With nothing registered
    * one sample row is answered, as the other search services do.
    */
   private utsKayitRows(
@@ -603,7 +603,7 @@ export class Sandbox {
     }
     if (outputDvo === "FaturaOkuCevapDVO") {
       // s.245: delivery numbers echo back as an array, plus one sample
-      // invoice-detail row (Tablo 4.2.4.c).
+      // invoice-detail row (Tablo 4.3.3.c, s.245-246).
       const teslim =
         typeof request["faturaTeslimNo"] === "string"
           ? request["faturaTeslimNo"]
