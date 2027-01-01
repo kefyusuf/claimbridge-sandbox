@@ -22,17 +22,18 @@ const description = (dvoId: string, name: string): string => {
   return String(match?.[1]["description"]);
 };
 
-describe("sensitive fields contract (spec v0.19.1, re-pinned at v0.20.0)", () => {
-  it("carries the contract on the bundle synced at spec v0.20.0", () => {
-    expect(bundle.specVersion).toBe("0.20.0");
+describe("sensitive fields contract (spec v0.19.1, re-pinned at v0.20.1)", () => {
+  it("carries the contract on the bundle synced at spec v0.20.1", () => {
+    expect(bundle.specVersion).toBe("0.20.1");
   });
 
   it("recommends synthetic-only values on every sensitive field", () => {
     // The sandbox serves synthetic data only; the synced bundle now says
     // so on every sensitive field (sensitive ⇒ syntheticOnlyRecommended).
-    // 69 = the 67 of v0.19.1 plus the two ÜTS identity columns of v0.20.0.
+    // 88 = the 67 of v0.19.1, the two ÜTS identity columns of v0.20.0 and
+    // the nineteen identity, name, contact and address columns of v0.20.1.
     const sensitive = fields().filter(([, f]) => f["sensitive"] === true);
-    expect(sensitive).toHaveLength(69);
+    expect(sensitive).toHaveLength(88);
     expect(
       sensitive
         .filter(([, f]) => f["syntheticOnlyRecommended"] !== true)

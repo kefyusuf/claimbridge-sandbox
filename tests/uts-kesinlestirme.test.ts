@@ -119,9 +119,9 @@ function cancelRequest(kullanimBildirimID: string): Record<string, unknown> {
 }
 
 describe("UTS kesinlestirme methods (spec v0.20.0)", () => {
-  it("loads the bundle pinned to spec v0.20.0 with the three methods", () => {
+  it("loads the bundle pinned to spec v0.20.1 with the three methods", () => {
     const bundle = loadBundle(BUNDLE);
-    expect(bundle.specVersion).toBe("0.20.0");
+    expect(bundle.specVersion).toBe("0.20.1");
     for (const id of [UTS_KESINLESTIRME, UTS_SORGU, UTS_IPTAL]) {
       const method = bundle.methods.find((m) => m.id === id);
       expect(method, id).toBeTruthy();
