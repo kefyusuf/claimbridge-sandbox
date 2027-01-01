@@ -1,6 +1,6 @@
 {
-  "specVersion": "0.19.1",
-  "generatedAt": "2026-12-25T21:17:32.663Z",
+  "specVersion": "0.20.0",
+  "generatedAt": "2026-12-31T22:35:51.730Z",
   "sources": [
     {
       "id": "medula-hastane-guide-2026-06-17",
@@ -63,7 +63,10 @@
         "medula.hastane.fatura-kayit.fatura-kayit",
         "medula.hastane.fatura-kayit.fatura-oku",
         "medula.hastane.fatura-kayit.fatura-iptal",
-        "medula.hastane.fatura-kayit.fatura-tutar-oku"
+        "medula.hastane.fatura-kayit.fatura-tutar-oku",
+        "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme",
+        "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-sorgu",
+        "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-iptal"
       ],
       "status": "draft"
     },
@@ -533,6 +536,200 @@
           "invoiceRecord",
           "serviceRecord"
         ],
+        "updates": [],
+        "deletes": [],
+        "generates": []
+      },
+      "success": {
+        "resultCodeField": "sonucKodu",
+        "successCode": "0000",
+        "messageField": "sonucMesaji"
+      },
+      "sandbox": {
+        "supported": true,
+        "defaultScenario": null
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme",
+      "service": "medula.hastane.fatura-kayit",
+      "names": {
+        "documentationHeading": "utsKullanimKesinlestirme",
+        "operationName": "utsKullanimKesinlestirme",
+        "aliases": [
+          "utsKullanimKesinlestirme",
+          "UtsKullanimKesinlestirme"
+        ]
+      },
+      "contract": {
+        "inputDvo": "UtsKesinlestirmeKayitGirisDVO",
+        "outputDvo": "UtsKesinlestirmeKayitCevapDVO"
+      },
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 246,
+          "section": "4.3.2 utsKullanimKesinlestirme Metodu",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70) against edition 3.1.1. Service assignment per the guide's changelog (s.33): the three ÜTS methods were moved from HizmetKayitIslemleriService to FaturaKayitIslemleri; the headings keep the numbers 4.3.2-4.3.4, which also number the fatura methods, and the tables are numbered 4.2.4-4.2.6. The method table prints the name UtsKullanimKesinlestirme with a capital U while the heading, the changelog and the process notes (s.48) print lowerCamel; the capital form is recorded as an alias pending WSDL confirmation."
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 48,
+          "section": "Changed-sections history (v3.1.0 note, 21/05/2018)",
+          "confidence": "extracted",
+          "notes": "Guide verbatim: \"Hizmet kayıt yapıldıktan sonra yeni eklenen utsKullanimKesinlestirme metodu çağrılarak malzemenin kullanım bildiriminin teyit edilmesi gerekmektedir. Bu aşamada 2. Maddede gönderdiğiniz takipNo ve hizmetSunucuReferansNo ile birden fazla malzemeyi tek seferde kesinleştirebilirsiniz. Bu aşama yapılmaz ise faturalamaya izin verilmemektedir.\""
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 44,
+          "section": "Changed-sections history - ÜTS troubleshooting, item 4 (0964)",
+          "confidence": "extracted",
+          "notes": "The guide documents result code 0964 for this method (rule and scenario uts-kesinlestirme-bildirim-mismatch)."
+        }
+      ],
+      "stateEffects": {
+        "creates": [
+          "utsKesinlestirme"
+        ],
+        "reads": [
+          "takip",
+          "serviceRecord"
+        ],
+        "updates": [],
+        "deletes": [],
+        "generates": []
+      },
+      "success": {
+        "resultCodeField": "sonucKodu",
+        "successCode": "0000",
+        "messageField": "sonucMesaji"
+      },
+      "sandbox": {
+        "supported": true,
+        "defaultScenario": null
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-iptal",
+      "service": "medula.hastane.fatura-kayit",
+      "names": {
+        "documentationHeading": "utsKullanimKesinlestirmeIptal",
+        "operationName": "utsKullanimKesinlestirmeIptal",
+        "aliases": [
+          "utsKullanimKesinlestirmeIptal",
+          "UtsKullanimKesinlestirmeIptal"
+        ]
+      },
+      "contract": {
+        "inputDvo": "UtsKesinlestirmeIptalGirisDVO",
+        "outputDvo": "UtsKesinlestirmeIptalCevapDVO"
+      },
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 248,
+          "section": "4.3.4 utsKullanimKesinlestirmeIptal Metodu",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70) against edition 3.1.1. The heading number 4.3.4 is also the number of FaturaTutarOku; the table is numbered 4.2.6. The method table prints the name with a capital U, the heading and the prose print lowerCamel (see the confirm method)."
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 48,
+          "section": "Changed-sections history (v3.1.0 note, 21/05/2018)",
+          "confidence": "extracted",
+          "notes": "Guide verbatim: \"Faturanızı iptal edip tekil takipli bir malzeme hizmetini silmek isterseniz, eğer malzeme bildirim bilgilerinde değişiklik olduysa önce utsKullanimKesinlestirmeIptal metodunu çağırarak malzemenin kesinleştirmesini iptal etmek durumundasınız.\" The troubleshooting list adds that a notification locked by the SGK cannot be cancelled (s.43, item 2)."
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 44,
+          "section": "Changed-sections history - ÜTS troubleshooting, item 6 (0966)",
+          "confidence": "extracted",
+          "notes": "The guide documents result code 0966 for this method (rule and scenario uts-kesinlestirme-iptal-conflict)."
+        }
+      ],
+      "stateEffects": {
+        "creates": [],
+        "reads": [
+          "utsKesinlestirme"
+        ],
+        "updates": [],
+        "deletes": [
+          "utsKesinlestirme"
+        ],
+        "generates": []
+      },
+      "success": {
+        "resultCodeField": "sonucKodu",
+        "successCode": "0000",
+        "messageField": "sonucMesaji"
+      },
+      "sandbox": {
+        "supported": true,
+        "defaultScenario": null
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-sorgu",
+      "service": "medula.hastane.fatura-kayit",
+      "names": {
+        "documentationHeading": "utsKullanimKesinlestirmeSorgu",
+        "operationName": "utsKullanimKesinlestirmeSorgu",
+        "aliases": [
+          "utsKullanimKesinlestirmeSorgu",
+          "UtsKullanimKesinlestirmeSorgu"
+        ]
+      },
+      "contract": {
+        "inputDvo": "UtsKesinlestirmeSorguGirisDVO",
+        "outputDvo": "UtsKesinlestirmeSorguCevapDVO"
+      },
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 247,
+          "section": "4.3.3 utsKullanimKesinlestirmeSorgu Metodu",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70) against edition 3.1.1. The heading number 4.3.3 is also the number of FaturaOku; the table is numbered 4.2.5. The method table prints the name with a capital U, the heading and the prose print lowerCamel (see the confirm method)."
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 48,
+          "section": "Changed-sections history (v3.1.0 note, 21/05/2018)",
+          "confidence": "extracted",
+          "notes": "Guide verbatim: \"Herhangi bir takip içine gönderilmiş tekil takip bilgilerini sorgulamak ve kesinleştirme durumlarını incelemek için utsKullanimKesinlestirmeSorgu metodunu kullanabilirsiniz.\" The request carries a citizen identity number only, so the method reads no precondition of the episode: a patient without unit-tracked materials is an empty list, not an error."
+        }
+      ],
+      "stateEffects": {
+        "creates": [],
+        "reads": [],
         "updates": [],
         "deletes": [],
         "generates": []
@@ -27944,6 +28141,112 @@
           "deprecatedIn": null
         },
         {
+          "name": "seriNo",
+          "displayName": "Seri Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Serial number of a unit-tracked material, sent at hizmet kayit exactly as it was reported to ÜTS. The guide's material table (Tablo 4.2.1.h, s.224-226) does not print this column: its changed-sections history (s.48) lists it among the four fields added to MalzemeBilgisiDVO - \"bayiNo\", \"seriNo\", \"lotNo\", \"kullanimBildirimID\" - and requires the values to be resent unchanged. No type or length is printed for it there; the ÜTS query row (Tablo 4.2.5.c, s.248) prints String with no length.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 48,
+              "confidence": "inferred",
+              "notes": "Guide verbatim (v3.1.0, 21/05/2018): \"Hizmet kayıt işlemleri web servisinde hali hazırdaki hizmetKayit metodu içinde MalzemeBilgisiDVO nesnesi içine 4 adet yeni alan eklenmiş(\"bayiNo\", \"seriNo\", \"lotNo\", \"kullanimBildirimID\")\". Stated in prose, not printed in the table."
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 248,
+              "confidence": "inferred"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "lotNo",
+          "displayName": "Lot Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Lot number of a unit-tracked material, sent at hizmet kayit exactly as it was reported to ÜTS. The guide's material table (Tablo 4.2.1.h, s.224-226) does not print this column: its changed-sections history (s.48) lists it among the four fields added to MalzemeBilgisiDVO and requires the values to be resent unchanged. No type or length is printed for it there; the ÜTS query row (Tablo 4.2.5.c, s.248) prints String with no length.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 48,
+              "confidence": "inferred",
+              "notes": "Guide verbatim (v3.1.0, 21/05/2018): \"Hizmet kayıt işlemleri web servisinde hali hazırdaki hizmetKayit metodu içinde MalzemeBilgisiDVO nesnesi içine 4 adet yeni alan eklenmiş(\"bayiNo\", \"seriNo\", \"lotNo\", \"kullanimBildirimID\")\". Stated in prose, not printed in the table."
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 248,
+              "confidence": "inferred"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "kullanimBildirimID",
+          "displayName": "Kullanim Bildirim No",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": 36,
+          "description": "Usage notification number ÜTS returned when the unit-tracked material was reported, sent at hizmet kayit exactly as reported; the confirmation methods key on it. The guide's material table (Tablo 4.2.1.h, s.224-226) does not print this column: its changed-sections history (s.48) lists it among the four fields added to MalzemeBilgisiDVO, and the troubleshooting list makes it mandatory for unit-tracked materials bought after 02.07.2018 (result code 0965, s.44). String(36) as the ÜTS tables print it (Tablo 4.2.5.c and 4.2.6.a, s.248-249). Guide-verbatim parameter name with a capital ID.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 48,
+              "confidence": "inferred",
+              "notes": "Guide verbatim (v3.1.0, 21/05/2018): \"Malulaya bu malzemenin hizmet kaydı yapılırken MalzemeBilgisiDVO nesnesi içine birinci maddede gönderdiği \"seriNo\", \"lotNo\" ve \"kullanimBildirimID\" verileri aynen göndermesi gerekmektedir.\" Stated in prose, not printed in the table."
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 44,
+              "confidence": "inferred",
+              "notes": "Guide verbatim (item 5): \"0965 - 2 Temmuz 2018'den sonra satın alınan tekil takipli malzemeler için Kullanım Bildirim ID bilgisi gönderilmesi zorunludur.\" The guide names no method for the code; it places the duty at the hizmet kayit."
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 249,
+              "confidence": "inferred"
+            }
+          ],
+          "conditionalRequired": [
+            {
+              "condition": "unit-tracked material bought after 02.07.2018",
+              "note": "guide: result code 0965 - the Kullanım Bildirim ID must be sent (s.44)"
+            }
+          ],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
           "name": "raporTakipNo",
           "displayName": "Rapor Takip Numarasi",
           "type": "string",
@@ -40818,6 +41121,746 @@
       "status": "reviewed"
     },
     {
+      "id": "UTSKesinlestirmeKayitDVO",
+      "domain": "fatura-kayit",
+      "direction": "output",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 248,
+          "section": "Tablo 4.2.5.c - UTSKesinlestirmeKayitDVO",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70) against edition 3.1.1. A row of UtsKesinlestirmeSorguCevapDVO.utsKesinlestirmeKayitDVO. The table has three guide slips, annotated on their columns: the TCKimlikNo plain-language cell repeats the stock sonucMesaji text, seriNo and lotNo carry each other's plain-language cell, and hizmetSunucuReferansNo has no plain-language cell."
+        }
+      ],
+      "fields": [
+        {
+          "name": "kullanimBildirimID",
+          "displayName": "Kullanim Bildirim No",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": 36,
+          "description": "Usage notification number the material was reported with to the ÜTS system (s.248). Guide-verbatim parameter name with a capital ID.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 248,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "saglikTesisKodu",
+          "displayName": "Tesis Kodu",
+          "type": "integer",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Code the GSS assigned to the healthcare facility (s.248).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 248,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "TCKimlikNo",
+          "displayName": "TC Kimlik Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "T.C. identity number of the patient (s.248). A citizen identity column: examples must use synthetic placeholders only. Guide-verbatim column name - the table prints \"TCKimlikNo\" with a capital T, while the query's request (Tablo 4.2.5.a, s.247) prints \"tckNo\" for the same concept. The plain-language cell is a copy-paste slip: it repeats the stock sonucMesaji text.",
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 248,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "seriNo",
+          "displayName": "Seri Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Serial number entered in the usage notification (s.248). The guide's plain-language cells of seriNo and lotNo are swapped - this row reads \"lot numarası\" and lotNo \"seri numarası\"; the parameter names are authoritative. No length is printed.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 248,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "lotNo",
+          "displayName": "Lot Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Lot number entered in the usage notification (s.248). The guide's plain-language cells of seriNo and lotNo are swapped - this row reads \"seri numarası\" and seriNo \"lot numarası\"; the parameter names are authoritative. No length is printed.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 248,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "hizmetSunucuReferansNo",
+          "displayName": "Hizmet Sunucu Referans Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Provider reference number of the material's service line (s.248). Guide-verbatim parameter name: the guide prints no plain-language cell and no length for this row. The confirm request names the same concept hizmetSunucuRefNo (Tablo 4.2.4.b, s.246); the process note on s.48 prints hizmetSunucuReferansNo.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 248,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "takipNo",
+          "displayName": "Takip Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "Tracking number the GSS produced at provisioning (s.248) - the takip the material was registered under.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 248,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "durum",
+          "displayName": "Urun Kesinlestirme Bilgisi",
+          "type": "enum",
+          "enumRef": "uts-kesinlestirme-durum",
+          "codeSystem": null,
+          "required": false,
+          "length": 1,
+          "description": "Confirmation state of the product (s.248): E - kesinleştirilmiş ürün (confirmed), H - kesinleştirilmemiş ürün (not confirmed). Bound to the registry enum these two printed values match.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 248,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "UTSKesinlestirmeKayitMalzemeDVO",
+      "domain": "fatura-kayit",
+      "direction": "input",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 246,
+          "section": "Tablo 4.2.4.b - UTSKesinlestirmeKayitMalzemeDVO",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70) against edition 3.1.1. A row of UtsKesinlestirmeKayitGirisDVO.utsKesinlestirmeKayitMalzemeDVO, so it is an input composite. The table starts on s.246 and its takipNo row is printed on s.247."
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 247,
+          "section": "Tablo 4.2.4.b - UTSKesinlestirmeKayitMalzemeDVO (devam)",
+          "confidence": "extracted"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hizmetSunucuRefNo",
+          "displayName": "Hizmet Sunucu Referans Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Provider reference number of the material service record to confirm (s.246) - the hizmetSunucuRefNo the material line was registered with at hizmet kayit (Tablo 4.2.1.h). The guide prints no length for this column; the material line's own column is String 20.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 246,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "takipNo",
+          "displayName": "Takip Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Tracking number the GSS produced at provisioning (s.247) - the takip the material was registered under.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 247,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "UtsKesinlestirmeIptalCevapDVO",
+      "domain": "fatura-kayit",
+      "direction": "output",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 249,
+          "section": "Tablo 4.2.6.b - UtsKesinlestirmeIptalCevapDVO",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70) against edition 3.1.1. The guide documents result code 0966 for this method (s.44): the usage notification was also sent with the service whose provider reference number the message names - delete that service first."
+        }
+      ],
+      "fields": [
+        {
+          "name": "sonucKodu",
+          "displayName": "Sonuc Kodu",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": 4,
+          "description": "Result code; 0000 means success, any other value is an error (s.249).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 249,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "sonucMesaji",
+          "displayName": "Sonuc Mesaji",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Result explanation; on error the reason is given here (s.249).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 249,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "UtsKesinlestirmeIptalGirisDVO",
+      "domain": "fatura-kayit",
+      "direction": "input",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 248,
+          "section": "Tablo 4.2.6.a - UtsKesinlestirmeIptalGirisDVO (caption)",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70) against edition 3.1.1. The caption stands at the foot of s.248 and the rows are printed on s.249."
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 249,
+          "section": "Tablo 4.2.6.a - UtsKesinlestirmeIptalGirisDVO (rows)",
+          "confidence": "extracted"
+        }
+      ],
+      "fields": [
+        {
+          "name": "saglikTesisKodu",
+          "displayName": "Tesis Kodu",
+          "type": "integer",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Code the GSS assigned to the healthcare facility (s.249).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 249,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "kullanimBildirimID",
+          "displayName": "Kullanim Bildirimi",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": 36,
+          "description": "Usage notification number the material was reported with to the ÜTS system (s.249) - the confirmation to cancel. Guide-verbatim parameter name with a capital ID. The guide documents result code 0966 for this method (s.44).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 249,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "UtsKesinlestirmeKayitCevapDVO",
+      "domain": "fatura-kayit",
+      "direction": "output",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 247,
+          "section": "Tablo 4.2.4.c - UtsKesinlestirmeKayitCevapDVO",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70) against edition 3.1.1. The guide documents result code 0964 for this method (s.44): the usage notification was reported to ÜTS with different data - cancel it first. Whether the response is a success result carrying failed rows or a non-success result is not stated."
+        }
+      ],
+      "fields": [
+        {
+          "name": "sonucKodu",
+          "displayName": "Sonuc Kodu",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": 4,
+          "description": "Result code; 0000 means success, any other value is an error (s.247).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 247,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "sonucMesaji",
+          "displayName": "Sonuc Mesaji",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Result explanation; on error the reason is given here (s.247).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 247,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "hataliIslemBilgisiDVO",
+          "displayName": "Hatali Islem Listesi",
+          "type": "array",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "The materials that could not be confirmed, HataliIslemBilgisiDVO rows (Tablo 4.2.1.n, s.235 - the failed-service row table of the service-registration response, registered under hizmet-kayit). The guide prints no length for this column.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 247,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "UtsKesinlestirmeKayitGirisDVO",
+      "domain": "fatura-kayit",
+      "direction": "input",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 246,
+          "section": "Tablo 4.2.4.a - UtsKesinlestirmeKayitGirisDVO",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70) against edition 3.1.1. The guide numbers the method 4.3.2 and its tables 4.2.4: the headings reuse the numbers of the fatura methods because the three ÜTS methods were moved from HizmetKayitIslemleriService to FaturaKayitIslemleri (s.33) and kept their 4.2.x table numbers."
+        }
+      ],
+      "fields": [
+        {
+          "name": "saglikTesisKodu",
+          "displayName": "Tesis Kodu",
+          "type": "integer",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Code the GSS assigned to the healthcare facility (s.246).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 246,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "utsKesinlestirmeKayitMalzemeDVO",
+          "displayName": "Takip Numarasi",
+          "type": "array",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "The unit-tracked materials to confirm, UTSKesinlestirmeKayitMalzemeDVO rows (Tablo 4.2.4.b, s.246-247), one row per material; several materials are confirmed in one call (s.48). Guide-verbatim parameter name: lowercase \"uts\" and \"Kayit\", while the row table's caption is UTSKesinlestirmeKayitMalzemeDVO. The plain-language cell says \"Takip Numarası\" - a guide slip, the column is the list of materials; the tracking number is a column of each row.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 246,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "UtsKesinlestirmeSorguCevapDVO",
+      "domain": "fatura-kayit",
+      "direction": "output",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 247,
+          "section": "Tablo 4.2.5.b - UtsKesinlestirmeSorguCevapDVO (ilk kisim)",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70) against edition 3.1.1. The table starts on s.247 and its list column is printed on s.248."
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 248,
+          "section": "Tablo 4.2.5.b - UtsKesinlestirmeSorguCevapDVO (devam)",
+          "confidence": "extracted"
+        }
+      ],
+      "fields": [
+        {
+          "name": "sonucKodu",
+          "displayName": "Sonuc Kodu",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": 4,
+          "description": "Result code; 0000 means success, any other value is an error (s.247).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 247,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "sonucMesaji",
+          "displayName": "Sonuc Mesaji",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Result explanation; on error the reason is given here (s.247).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 247,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "utsKesinlestirmeKayitDVO",
+          "displayName": "Kesinlestirilen Islem Listesi",
+          "type": "array",
+          "enumRef": null,
+          "required": false,
+          "length": null,
+          "description": "The unit-tracked materials sent under the patient's takips, confirmed and unconfirmed alike, UTSKesinlestirmeKayitDVO rows (Tablo 4.2.5.c, s.248). Guide-verbatim parameter name: lowercase \"uts\", while the row table's caption is UTSKesinlestirmeKayitDVO.",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 248,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "UtsKesinlestirmeSorguGirisDVO",
+      "domain": "fatura-kayit",
+      "direction": "input",
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 247,
+          "section": "Tablo 4.2.5.a - UtsKesinlestirmeSorguGirisDVO",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70) against edition 3.1.1. The query takes a citizen identity number only: s.48 describes it as the way to list the unit-tracked information sent under any takip and to check its confirmation state."
+        }
+      ],
+      "fields": [
+        {
+          "name": "saglikTesisKodu",
+          "displayName": "Tesis Kodu",
+          "type": "integer",
+          "enumRef": null,
+          "required": true,
+          "length": null,
+          "description": "Code the GSS assigned to the healthcare facility (s.247).",
+          "sensitive": false,
+          "syntheticOnlyRecommended": false,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 247,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        },
+        {
+          "name": "tckNo",
+          "displayName": "TC Kimlik Numarasi",
+          "type": "string",
+          "enumRef": null,
+          "required": true,
+          "length": 11,
+          "description": "T.C. identity number of the patient whose unit-tracked materials are queried (s.247). A citizen identity column: examples must use synthetic placeholders only. The response row prints the same concept as \"TCKimlikNo\" (Tablo 4.2.5.c).",
+          "sensitive": true,
+          "syntheticOnlyRecommended": true,
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "page": 247,
+              "confidence": "extracted"
+            }
+          ],
+          "conditionalRequired": [],
+          "introducedIn": "0.20.0",
+          "deprecatedIn": null
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
       "id": "YeniDoganBilgiDVO",
       "domain": "hasta-kabul",
       "direction": "input",
@@ -47612,6 +48655,26 @@
           "code": "9000",
           "label": "Uyari Mesaji ile Basarili",
           "description": "NOT an error: the operation completed successfully and sonucMesaji carries a warning that must be shown to the user (guide s.103). Documented verbatim for under-18 provision requests (s.143): the provision succeeds and takipNo is still returned; the message must be displayed as a warning and the patient directed as stated."
+        },
+        {
+          "code": "0963",
+          "label": "UTS Kesinlestirmesi Yapilmamis Malzeme",
+          "description": "ÜTS flow, surfacing on fatura-kayit: a unit-tracked material of the takip was not confirmed with utsKullanimKesinlestirme before invoicing. Guide verbatim (s.43): \"{0} nolu takip içinde {1} hizmet sunucu referans nolu malzeme için kesinleştirme yapılmamıştır. Faturalamadan önce utsKullanimKesinlestirme servisi ile bildirim yapmanız gerekmektedir.\" - {0} the tracking number, {1} the provider reference number of the material line."
+        },
+        {
+          "code": "0964",
+          "label": "UTS Bildirimi ile Veriler Uyusmuyor",
+          "description": "ÜTS flow, surfacing on uts-kullanim-kesinlestirme: the material was reported to ÜTS under the same usage notification number with different data. Guide verbatim (s.44): \"Göndermiş olduğunuz {0} kullanım bildirim ID'li malzeme daha önce ÜTS'ye farklı veriler ile bildirimi yapıldığından önce utsKullanimKesinlestirmeIptal servisi ile bildirim iptal edilmelidir.\" - {0} the usage notification number."
+        },
+        {
+          "code": "0965",
+          "label": "Kullanim Bildirim ID Zorunlu",
+          "description": "ÜTS flow, placed at the service registration (hizmet-kayit; the guide names no method): a unit-tracked material bought after 02.07.2018 was registered without its usage notification number. Guide verbatim (s.44): \"2 Temmuz 2018'den sonra satın alınan tekil takipli malzemeler için Kullanım Bildirim ID bilgisi gönderilmesi zorunludur.\""
+        },
+        {
+          "code": "0966",
+          "label": "Kullanim Bildirimi Baska Islemle Gonderilmis",
+          "description": "ÜTS flow, surfacing on uts-kullanim-kesinlestirme-iptal: the usage notification was also sent with another service line. Guide verbatim (s.44): \"Göndermiş olduğunuz kullanım bildirimi, hizmet sunucu referans numarası {0} olan işlem ile beraber gönderilmiştir. Önce bu işlemi silmelisiniz.\" - {0} the provider reference number of the other service line."
         }
       ],
       "sourceRefs": [
@@ -47623,7 +48686,7 @@
           "page": 165,
           "section": "Response tables across all methods",
           "confidence": "extracted",
-          "notes": "Verification correction (Group 12): the codes 33/34/35/99 added in Group 9 were EKDS verification-reason codes (ekdsYontemGerekce, s.167-168), not result codes — they moved to the ekds-yontem-gerekce enum. The guide provides no global result-code catalog; error codes surface per response in Medula and are cataloged as they are observed. Group 50: the guide's own changed-sections history documents one more result code beyond 0000 — 9000 is a success-with-warning code, not an error (s.103), with the under-18 provision branch carrying the verbatim warning message (s.143)."
+          "notes": "Verification correction (Group 12): the codes 33/34/35/99 added in Group 9 were EKDS verification-reason codes (ekdsYontemGerekce, s.167-168), not result codes — they moved to the ekds-yontem-gerekce enum. The guide provides no global result-code catalog; error codes surface per response in Medula and are cataloged as they are observed. Group 50: the guide's own changed-sections history documents one more result code beyond 0000 — 9000 is a success-with-warning code, not an error (s.103), with the under-18 provision branch carrying the verbatim warning message (s.143). Group 70: the guide's troubleshooting list for the ÜTS flow (s.43-44) documents four more codes - 0963, 0964, 0965 and 0966 - each with its verbatim message and the method it surfaces on."
         },
         {
           "id": "medula-hastane-guide-3-1-1-2026-10-19",
@@ -47643,7 +48706,25 @@
           "page": 143,
           "section": "Changed-sections history (v3.0.1 note)",
           "confidence": "extracted",
-          "notes": "Guide verbatim (under-18 branch): \"hata kodu olarak 9000 ve uyarı mesajı olarak da 'Provizyon sorgulamasını yaptığınız çocuğun ana yada babasına ait TC kimlik numarası adı, soyadı, ve ikametgah adresi bilgileri ile GSS tescili için mahalinizdeki SGK İl/Merkez Müdürlüğüne başvurması için yönlendiriniz!' ... 9000 hata kodu hata olarak değerlendirilmemelidir.\""
+          "notes": "Guide verbatim (under-18 branch): \"hata kodu olarak 9000 ve uyarı mesajı olarak da 'Provizyon sorgulamasını yaptığınız çocuğun ana yada babasına ait TC kimlik numarası adı, soyadı, ve ikametgah adresi bilgileri ile GSS tescili için mahalinizdeki SGK İl/Merkez Müdürlüğüne başvurması için yönlendiriniz!' ... 9000 hata kodu hata\n  olarak değerlendirilmemelidir.\""
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 43,
+          "section": "Changed-sections history (v3.1.0 note) - ÜTS troubleshooting, items 3 (0963)",
+          "confidence": "extracted"
+        },
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 44,
+          "section": "Changed-sections history (v3.1.0 notes) - ÜTS troubleshooting, items 4-6 (0964, 0965, 0966)",
+          "confidence": "extracted"
         }
       ],
       "status": "reviewed"
@@ -48718,6 +49799,35 @@
       "status": "reviewed"
     },
     {
+      "id": "uts-kesinlestirme-durum",
+      "displayName": "Urun Kesinlestirme Bilgisi",
+      "values": [
+        {
+          "code": "E",
+          "label": "Kesinlestirilmis urun",
+          "description": "The usage notification of the unit-tracked material was confirmed with utsKullanimKesinlestirme (kesinleştirilmiş ürün)."
+        },
+        {
+          "code": "H",
+          "label": "Kesinlestirilmemis urun",
+          "description": "The usage notification of the unit-tracked material was not confirmed (kesinleştirilmemiş ürün) - the takip cannot be invoiced until it is (result code 0963, s.43)."
+        }
+      ],
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 248,
+          "section": "Tablo 4.2.5.c - UTSKesinlestirmeKayitDVO (durum)",
+          "confidence": "extracted",
+          "notes": "Registered in 0.20.0 (Group 70). Guide verbatim: \"E - Kesinleştirilmiş ürün / H - Kesinleştirilmemiş ürün\", printed as String(1)."
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
       "id": "var-yok-bilinmiyor",
       "displayName": "Var / Yok / Bilinmiyor",
       "values": [
@@ -49263,6 +50373,158 @@
     {
       "rules": [
         {
+          "id": "uts-kesinlestirme-before-invoice",
+          "type": "invoice-rule",
+          "appliesTo": {
+            "service": "medula.hastane.fatura-kayit",
+            "method": "medula.hastane.fatura-kayit.fatura-kayit",
+            "dvo": null,
+            "field": null
+          },
+          "condition": "a service line of the takip is a unit-tracked material (a MalzemeBilgisiDVO carrying a kullanimBildirimID) whose usage notification was not confirmed with utsKullanimKesinlestirme",
+          "assertion": "invoicing such a takip must return result code 0963 and create no invoice state. Guide verbatim: \"0963 - {0} nolu takip içinde {1} hizmet sunucu referans nolu malzeme için kesinleştirme yapılmamıştır. Faturalamadan önce utsKullanimKesinlestirme servisi ile bildirim yapmanız gerekmektedir.\" - {0} the tracking number, {1} the provider reference number of the material line.",
+          "severity": "error",
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "fetchedAt": "2026-11-15",
+              "page": 43,
+              "section": "Changed-sections history - ÜTS troubleshooting, item 3 (0963)",
+              "confidence": "extracted",
+              "notes": "Guide verbatim: \"Faturalama aşamasında takip altında kayıtlı ve tekil takipli malzeme işlemleri için ÜTS Kullanım Kesinleştirme yaptığınızdan emin olunuz. Bu hata mesajıyla hangi işlem için ÜTS Kullanım Kesinleştirme yapmanız gerektiği bildirilmiştir.\""
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "fetchedAt": "2026-11-15",
+              "page": 48,
+              "section": "Changed-sections history (v3.1.0 note, 21/05/2018)",
+              "confidence": "extracted",
+              "notes": "Guide verbatim: \"Bu aşama yapılmaz ise faturalamaya izin verilmemektedir.\""
+            },
+            {
+              "id": "sandbox-design-v0.1",
+              "sourceType": "sandbox-design",
+              "confidence": "unknown",
+              "notes": "The sandbox returns the message with its placeholders filled from the episode. Whether Medula repeats the code at the head of sonucMesaji is not stated; the sandbox returns the message alone."
+            }
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "uts-kesinlestirme-bildirim-mismatch",
+          "type": "state-transition",
+          "appliesTo": {
+            "service": "medula.hastane.fatura-kayit",
+            "method": "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme",
+            "dvo": null,
+            "field": null
+          },
+          "condition": "the data sent for the material does not match what was reported to ÜTS under the same usage notification number",
+          "assertion": "the confirmation must return result code 0964 and confirm nothing; the notification is cancelled with utsKullanimKesinlestirmeIptal first. Guide verbatim: \"0964 - Göndermiş olduğunuz {0} kullanım bildirim ID'li malzeme daha önce ÜTS'ye farklı veriler ile bildirimi yapıldığından önce utsKullanimKesinlestirmeIptal servisi ile bildirim iptal edilmelidir.\" - {0} the usage notification number.",
+          "severity": "error",
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "fetchedAt": "2026-11-15",
+              "page": 44,
+              "section": "Changed-sections history - ÜTS troubleshooting, item 4 (0964)",
+              "confidence": "extracted",
+              "notes": "Guide verbatim: \"Hizmet Kayıt aşamasında gönderilen bilgiler ile ÜTS'ye kaydedilen malzemeyle ilgili bilgiler örtüşmemesi durumunda yukarıdaki hatayı alırsınız.\""
+            },
+            {
+              "id": "sandbox-design-v0.1",
+              "sourceType": "sandbox-design",
+              "confidence": "unknown",
+              "notes": "The sandbox has no ÜTS side to compare against, so the code is reachable by scenario replay only."
+            }
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "uts-kullanim-bildirim-id-required",
+          "type": "conditional-required-field",
+          "appliesTo": {
+            "service": "medula.hastane.hizmet-kayit",
+            "method": "medula.hastane.hizmet-kayit.hizmet-kayit",
+            "dvo": "MalzemeBilgisiDVO",
+            "field": "kullanimBildirimID"
+          },
+          "condition": "the material is unit-tracked and was bought after 02.07.2018; which materials are unit-tracked is decided by ÜTS, not by Medula (s.48)",
+          "assertion": "the material line must carry kullanimBildirimID, else the service registration returns result code 0965. Guide verbatim: \"0965 - 2 Temmuz 2018'den sonra satın alınan tekil takipli malzemeler için Kullanım Bildirim ID bilgisi gönderilmesi zorunludur.\"",
+          "severity": "error",
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "fetchedAt": "2026-11-15",
+              "page": 44,
+              "section": "Changed-sections history - ÜTS troubleshooting, item 5 (0965)",
+              "confidence": "extracted",
+              "notes": "Guide verbatim: \"MEDULA hizmet kayıtları da buna göre yapılacaktır.\" The guide names no method for the code; the appliesTo method is inferred from that sentence."
+            },
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "fetchedAt": "2026-11-15",
+              "page": 48,
+              "section": "Changed-sections history (v3.1.0 note, 21/05/2018)",
+              "confidence": "inferred",
+              "notes": "Guide verbatim: \"Hangi malzemelerin tekil olarak takip edildiği bilgisi tarihçeli olarak ÜTS sisteminden alınmaktadır. Medula sistemi tekil olarak takip edilecek malzemelere karar vermemektedir.\""
+            },
+            {
+              "id": "sandbox-design-v0.1",
+              "sourceType": "sandbox-design",
+              "confidence": "unknown",
+              "notes": "The sandbox cannot ask ÜTS which materials are unit-tracked; it reads a material line as unit-tracked when it carries a seriNo or a lotNo."
+            }
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "uts-kesinlestirme-iptal-conflict",
+          "type": "state-transition",
+          "appliesTo": {
+            "service": "medula.hastane.fatura-kayit",
+            "method": "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-iptal",
+            "dvo": "UtsKesinlestirmeIptalGirisDVO",
+            "field": "kullanimBildirimID"
+          },
+          "condition": "the usage notification was also sent with another service line, the one whose provider reference number the message names",
+          "assertion": "the cancellation must return result code 0966 and cancel nothing until that service line is deleted. Guide verbatim: \"0966 - Göndermiş olduğunuz kullanım bildirimi, hizmet sunucu referans numarası {0} olan işlem ile beraber gönderilmiştir. Önce bu işlemi silmelisiniz.\" - {0} the provider reference number of the other service line.",
+          "severity": "error",
+          "sourceRefs": [
+            {
+              "id": "medula-hastane-guide-3-1-1-2026-10-19",
+              "sourceType": "official-guide",
+              "guideVersion": "3.1.1",
+              "fetchedAt": "2026-11-15",
+              "page": 44,
+              "section": "Changed-sections history - ÜTS troubleshooting, item 6 (0966)",
+              "confidence": "extracted",
+              "notes": "Guide verbatim: \"ÜTS Kullanım Kesinleştirme İptali aşamasında gönderdiğiniz kullanım bildirim ID ile MEDULA kayıtlarında bulunan işlem çakışmaktadır. MEDULA'daki işlem kaydını silmeden ÜTS Kullanım Kesinleştirme İptali gerçekleştirilemez.\" The condition above reads \"beraber gönderilmiştir\" as the same notification number on a second service line; the guide does not state the trigger more precisely."
+            },
+            {
+              "id": "sandbox-design-v0.1",
+              "sourceType": "sandbox-design",
+              "confidence": "unknown",
+              "notes": "The sandbox raises the code when the notification number is on more than one registered material line."
+            }
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "rules": [
+        {
           "id": "takip-ara-window-limit",
           "type": "yardimci-rule",
           "appliesTo": {
@@ -49456,6 +50718,60 @@
           "sourceType": "official-guide",
           "guideVersion": "2026-06-17",
           "confidence": "extracted"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "uts-confirmation-flow",
+      "name": "UTS Confirmation Flow",
+      "description": "Unit-tracked material flow - the usage notification is confirmed after the service registration and before the invoice; without the confirmation the invoice is rejected (result code 0963).",
+      "steps": [
+        {
+          "id": "uts-kullanim-kesinlestirme",
+          "method": "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme",
+          "requires": [
+            "takipNo",
+            "serviceRecord"
+          ],
+          "creates": [
+            "utsKesinlestirme"
+          ],
+          "updates": [],
+          "deletes": [],
+          "next": [
+            "invoice-registration"
+          ]
+        },
+        {
+          "id": "invoice-registration",
+          "method": "medula.hastane.fatura-kayit.fatura-kayit",
+          "requires": [
+            "hastaBasvuruNo",
+            "serviceRecord",
+            "utsKesinlestirme"
+          ],
+          "creates": [
+            "invoiceRecord",
+            "faturaTeslimNo"
+          ],
+          "updates": [
+            "takip"
+          ],
+          "deletes": [],
+          "next": []
+        }
+      ],
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "fetchedAt": "2026-11-15",
+          "page": 48,
+          "section": "Changed-sections history (v3.1.0 note, 21/05/2018)",
+          "confidence": "extracted",
+          "notes": "Guide verbatim: \"Hizmet kayıt yapıldıktan sonra yeni eklenen utsKullanimKesinlestirme metodu çağrılarak malzemenin kullanım bildiriminin teyit edilmesi gerekmektedir. ... Bu aşama yapılmaz ise faturalamaya izin verilmemektedir.\" and \"Üçüncü maddedeki bilgiler ile başarılı bir şekilde kesinleştirme yapılır ise faturalama yapılabilecektir.\" The flow starts where the core claim flow has registered the services (core-claim-flow, steps patient-admission and service-registration)."
         }
       ],
       "status": "draft"
@@ -49867,6 +51183,216 @@
           "id": "sandbox-design-v0.1",
           "sourceType": "sandbox-design",
           "confidence": "unknown"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "uts-kesinlestirme-before-invoice",
+      "title": "A takip holding an unconfirmed unit-tracked material is invoiced",
+      "method": "medula.hastane.fatura-kayit.fatura-kayit",
+      "given": {
+        "facility": "SYNTHETIC_FACILITY_001",
+        "hastaBasvuruNo": "SYNTHETIC_BASVURU_000001",
+        "hasServiceRecord": true,
+        "hasInvoiceRecord": false,
+        "hasUnitTrackedMaterial": true,
+        "utsKullanimKesinlestirmeDone": false
+      },
+      "request": {
+        "saglikTesisKodu": 1,
+        "faturaTarihi": "2027-01-01",
+        "hastaBasvuruNo": "SYNTHETIC_BASVURU_000001",
+        "faturaRefNo": "SYNTHETIC_FATURA_000003",
+        "hizmetDetaylari": []
+      },
+      "expected": {
+        "result": {
+          "sonucKodu": "0963",
+          "sonucMesaji": "SYNTHETIC_TAKIPNO_000001 nolu takip içinde SYNTHETIC_MALZEME_REF_000001 hizmet sunucu referans nolu malzeme için kesinleştirme yapılmamıştır. Faturalamadan önce utsKullanimKesinlestirme servisi ile bildirim yapmanız gerekmektedir."
+        },
+        "stateChanges": {
+          "note": "The invoice is rejected and no invoice state is created - confirm the material with utsKullanimKesinlestirme first (s.43, s.48)."
+        }
+      },
+      "sandbox": {
+        "deterministic": true,
+        "httpStatus": 200,
+        "latencyMs": null
+      },
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "page": 43,
+          "confidence": "extracted",
+          "notes": "Guide verbatim: \"0963 - {0} nolu takip içinde {1} hizmet sunucu referans nolu malzeme için kesinleştirme yapılmamıştır. Faturalamadan önce utsKullanimKesinlestirme servisi ile bildirim yapmanız gerekmektedir.\" The synthetic values stand in for {0} and {1}; the sandbox also raises the code from the episode's own state (rule uts-kesinlestirme-before-invoice)."
+        },
+        {
+          "id": "sandbox-design-v0.1",
+          "sourceType": "sandbox-design",
+          "confidence": "unknown"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "uts-kesinlestirme-bildirim-mismatch",
+      "title": "A material is confirmed with data that differ from its ÜTS notification",
+      "method": "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme",
+      "given": {
+        "facility": "SYNTHETIC_FACILITY_001",
+        "hasServiceRecord": true,
+        "hasUnitTrackedMaterial": true,
+        "kullanimBildirimID": "SYNTHETIC_KULLANIM_BILDIRIM_000001",
+        "utsDataMatches": false
+      },
+      "request": {
+        "saglikTesisKodu": 1,
+        "utsKesinlestirmeKayitMalzemeDVO": [
+          {
+            "takipNo": "SYNTHETIC_TAKIPNO_000001",
+            "hizmetSunucuRefNo": "SYNTHETIC_MALZEME_REF_000001"
+          }
+        ]
+      },
+      "expected": {
+        "result": {
+          "sonucKodu": "0964",
+          "sonucMesaji": "Göndermiş olduğunuz SYNTHETIC_KULLANIM_BILDIRIM_000001 kullanım bildirim ID'li malzeme daha önce ÜTS'ye farklı veriler ile bildirimi yapıldığından önce utsKullanimKesinlestirmeIptal servisi ile bildirim iptal edilmelidir."
+        },
+        "stateChanges": {
+          "note": "Nothing is confirmed - the notification is cancelled with utsKullanimKesinlestirmeIptal first, then reported and confirmed again (s.44)."
+        }
+      },
+      "sandbox": {
+        "deterministic": true,
+        "httpStatus": 200,
+        "latencyMs": null
+      },
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "page": 44,
+          "confidence": "extracted",
+          "notes": "Guide verbatim: \"0964 - Göndermiş olduğunuz {0} kullanım bildirim ID'li malzeme daha önce ÜTS'ye farklı veriler ile bildirimi yapıldığından önce utsKullanimKesinlestirmeIptal servisi ile bildirim iptal edilmelidir.\" The synthetic value stands in for {0}."
+        },
+        {
+          "id": "sandbox-design-v0.1",
+          "sourceType": "sandbox-design",
+          "confidence": "unknown",
+          "notes": "The sandbox has no ÜTS side to compare against, so this contract is reachable by scenario replay only."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "uts-kesinlestirme-iptal-conflict",
+      "title": "A usage notification that was also sent with another service line is cancelled",
+      "method": "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-iptal",
+      "given": {
+        "facility": "SYNTHETIC_FACILITY_001",
+        "hasServiceRecord": true,
+        "hasUnitTrackedMaterial": true,
+        "kullanimBildirimID": "SYNTHETIC_KULLANIM_BILDIRIM_000001",
+        "bildirimOnSecondServiceLine": "SYNTHETIC_MALZEME_REF_000002"
+      },
+      "request": {
+        "saglikTesisKodu": 1,
+        "kullanimBildirimID": "SYNTHETIC_KULLANIM_BILDIRIM_000001"
+      },
+      "expected": {
+        "result": {
+          "sonucKodu": "0966",
+          "sonucMesaji": "Göndermiş olduğunuz kullanım bildirimi, hizmet sunucu referans numarası SYNTHETIC_MALZEME_REF_000002 olan işlem ile beraber gönderilmiştir. Önce bu işlemi silmelisiniz."
+        },
+        "stateChanges": {
+          "note": "Nothing is cancelled - the service line the message names is deleted first (s.44)."
+        }
+      },
+      "sandbox": {
+        "deterministic": true,
+        "httpStatus": 200,
+        "latencyMs": null
+      },
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "page": 44,
+          "confidence": "extracted",
+          "notes": "Guide verbatim: \"0966 - Göndermiş olduğunuz kullanım bildirimi, hizmet sunucu referans numarası {0} olan işlem ile beraber gönderilmiştir. Önce bu işlemi silmelisiniz.\" The synthetic value stands in for {0}."
+        },
+        {
+          "id": "sandbox-design-v0.1",
+          "sourceType": "sandbox-design",
+          "confidence": "unknown"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "uts-kullanim-bildirim-id-required",
+      "title": "A unit-tracked material is registered without its usage notification number",
+      "method": "medula.hastane.hizmet-kayit.hizmet-kayit",
+      "given": {
+        "facility": "SYNTHETIC_FACILITY_001",
+        "hasTakip": true,
+        "hasUnitTrackedMaterial": true,
+        "malzemeSatinAlisTarihi": "03.07.2018",
+        "kullanimBildirimIDSent": false
+      },
+      "request": {
+        "saglikTesisKodu": 1,
+        "takipNo": "SYNTHETIC_TAKIPNO_000001",
+        "hastaBasvuruNo": "SYNTHETIC_BASVURU_000001",
+        "ktsHbysKodu": "SYNTHETIC_HBYS_001",
+        "tanilar": [
+          {
+            "taniKodu": "SYNTHETIC_TANI_000001"
+          }
+        ],
+        "malzemeBilgileri": [
+          {
+            "hizmetSunucuRefNo": "SYNTHETIC_MALZEME_REF_000001",
+            "malzemeSatinAlisTarihi": "03.07.2018",
+            "seriNo": "SYNTHETIC_SERI_000001",
+            "lotNo": "SYNTHETIC_LOT_000001"
+          }
+        ]
+      },
+      "expected": {
+        "result": {
+          "sonucKodu": "0965",
+          "sonucMesaji": "2 Temmuz 2018'den sonra satın alınan tekil takipli malzemeler için Kullanım Bildirim ID bilgisi gönderilmesi zorunludur."
+        },
+        "stateChanges": {
+          "note": "The service registration is rejected; the material line must carry kullanimBildirimID exactly as reported to ÜTS (s.44, s.48)."
+        }
+      },
+      "sandbox": {
+        "deterministic": true,
+        "httpStatus": 200,
+        "latencyMs": null
+      },
+      "sourceRefs": [
+        {
+          "id": "medula-hastane-guide-3-1-1-2026-10-19",
+          "sourceType": "official-guide",
+          "guideVersion": "3.1.1",
+          "page": 44,
+          "confidence": "extracted",
+          "notes": "Guide verbatim: \"0965 - 2 Temmuz 2018'den sonra satın alınan tekil takipli malzemeler için Kullanım Bildirim ID bilgisi gönderilmesi zorunludur.\" The guide names no method for the code."
+        },
+        {
+          "id": "sandbox-design-v0.1",
+          "sourceType": "sandbox-design",
+          "confidence": "unknown",
+          "notes": "Which materials are unit-tracked is decided by ÜTS; the sandbox reads a material line as unit-tracked when it carries a seriNo or a lotNo."
         }
       ],
       "status": "draft"

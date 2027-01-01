@@ -6,6 +6,12 @@
 import { loadBundle, type Bundle } from "./loadBundle.ts";
 import { EpisodeState, IDENTIFIER_NAMES } from "./EpisodeState.ts";
 import { RulesLayer } from "./RulesLayer.ts";
+import {
+  readUtsMaterials,
+  trackedMaterialsOf,
+  writeUtsMaterials,
+  type UtsMaterial,
+} from "./UtsMaterials.ts";
 
 export interface CallResult {
   sonucKodu: string;
@@ -27,6 +33,7 @@ const READ_LABELS: Record<string, string> = {
   serviceRecord: "Hizmet kaydi",
   patientAdmission: "Hasta basvurusu",
   invoiceRecord: "Fatura",
+  utsKesinlestirme: "UTS kesinlestirmesi",
 };
 
 /**
@@ -53,6 +60,14 @@ const SNAPSHOT_METHODS: Record<string, string> = {
 };
 
 const TAKIP_UPDATE = "medula.hastane.hasta-kabul.update-tedavi-tipi";
+
+/** The ÜTS confirmation service and its cancellation (spec v0.20.0). */
+const UTS_CONFIRM = "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme";
+const UTS_CANCEL =
+  "medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-iptal";
+
+const text = (value: unknown): string =>
+  typeof value === "string" || typeof value === "number" ? String(value) : "";
 
 export class Sandbox {
   private bundle: Bundle;
@@ -94,6 +109,11 @@ export class Sandbox {
     const readError = this.checkReadPreconditions(method);
     if (readError) return this.cancellationRows(method, request, readError);
 
+    // 3b. Match the ÜTS confirmation and its cancellation against the
+    //     registered unit-tracked materials — all or nothing.
+    const utsError = this.checkUtsKesinlestirme(method, request);
+    if (utsError) return utsError;
+
     // 4. Simulate timeout when the request flags it (service-timeout scenario).
     if (request["simulateTimeout"] === true) {
       return {
@@ -105,6 +125,14 @@ export class Sandbox {
     // 5. Apply workflow state effects and keep the request when a later
     //    read echoes it back.
     this.applyEffects(method);
+    // A cancelled confirmation deletes the state; when another line of the
+    // episode is still confirmed, the state stays.
+    if (
+      method["id"] === UTS_CANCEL &&
+      readUtsMaterials(this.state).some((row) => row.confirmed)
+    ) {
+      this.state.applyCreates(["utsKesinlestirme"], []);
+    }
     const snapshotKey = SNAPSHOT_METHODS[methodId];
     if (snapshotKey) this.state.record(snapshotKey, request);
 
@@ -220,6 +248,147 @@ export class Sandbox {
   }
 
   /**
+   * The ÜTS confirmation (spec v0.20.0) against the episode's registered
+   * unit-tracked materials. The confirmation is all-or-nothing: every
+   * requested (takip, service line) must be registered, otherwise nothing
+   * is confirmed and one failed-service row per missing line is returned
+   * (Tablo 4.2.1.n, s.247). A cancellation names a notification number
+   * only; when two registered lines share it, the notification was sent
+   * with another service line and cannot be cancelled yet (0966, s.43) —
+   * the message names the second line, the one the request does not
+   * describe.
+   */
+  private checkUtsKesinlestirme(
+    method: Method,
+    request: Record<string, unknown>,
+  ): CallResult | null {
+    const rows = readUtsMaterials(this.state);
+    if (method["id"] === UTS_CONFIRM) {
+      const lines = request["utsKesinlestirmeKayitMalzemeDVO"];
+      const requested = Array.isArray(lines)
+        ? (lines as Array<Record<string, unknown>>)
+        : [];
+      const matches = (line: Record<string, unknown>, row: UtsMaterial) =>
+        text(line["takipNo"]) === row.takipNo &&
+        text(line["hizmetSunucuRefNo"]) === row.hizmetSunucuRefNo;
+      const failed = requested.filter(
+        (line) => !rows.some((row) => matches(line, row)),
+      );
+      if (failed.length > 0) {
+        const message = (ref: string): string =>
+          `Kayitli malzeme bulunamadi - ${ref}`;
+        return {
+          sonucKodu: "SANDBOX_5001",
+          sonucMesaji: message(
+            failed.map((line) => text(line["hizmetSunucuRefNo"])).join(", "),
+          ),
+          hataliIslemBilgisiDVO: failed.map((line) => ({
+            hataKodu: "SANDBOX_5001",
+            hataMesaji: message(text(line["hizmetSunucuRefNo"])),
+            hizmetSunucuRefNo: line["hizmetSunucuRefNo"] ?? null,
+          })),
+        };
+      }
+      writeUtsMaterials(
+        this.state,
+        rows.map((row) =>
+          requested.some((line) => matches(line, row))
+            ? { ...row, confirmed: true }
+            : row,
+        ),
+      );
+      return null;
+    }
+    if (method["id"] === UTS_CANCEL) {
+      const id = text(request["kullanimBildirimID"]);
+      const sharing = rows.filter((row) => row.kullanimBildirimID === id);
+      if (sharing.length === 0) {
+        return {
+          sonucKodu: "SANDBOX_5001",
+          sonucMesaji: `Kullanim bildirimi bulunamadi - ${id}`,
+        };
+      }
+      if (sharing.length > 1) {
+        return {
+          sonucKodu: "0966",
+          sonucMesaji:
+            "Göndermiş olduğunuz kullanım bildirimi, hizmet sunucu " +
+            `referans numarası ${sharing[1]?.hizmetSunucuRefNo ?? ""} olan ` +
+            "işlem ile beraber gönderilmiştir. Önce bu işlemi silmelisiniz.",
+        };
+      }
+      writeUtsMaterials(
+        this.state,
+        rows.map((row) =>
+          row.kullanimBildirimID === id ? { ...row, confirmed: false } : row,
+        ),
+      );
+      return null;
+    }
+    return null;
+  }
+
+  /**
+   * Guide s.48: the material rows that carry a Kullanım Bildirim ID were
+   * notified to the ÜTS and need confirmation before the invoice (0963).
+   * A line registered again under the same reference replaces its earlier
+   * row — unconfirmed, as a new notification is; the rows of earlier
+   * registrations are kept.
+   */
+  private recordUtsMaterials(request: Record<string, unknown>): void {
+    const fresh = trackedMaterialsOf(request);
+    if (fresh.length === 0) return;
+    const kept = readUtsMaterials(this.state).filter(
+      (row) =>
+        !fresh.some(
+          (line) =>
+            line.takipNo === row.takipNo &&
+            line.hizmetSunucuRefNo === row.hizmetSunucuRefNo,
+        ),
+    );
+    writeUtsMaterials(this.state, [...kept, ...fresh]);
+  }
+
+  /**
+   * Tablo 4.2.6.b (s.248-249): one row per unit-tracked material of the
+   * patient — the identity column echoes the queried tckNo and the state
+   * column reads E once confirmed (Tablo 4.2.6.a). With nothing registered
+   * one sample row is answered, as the other search services do.
+   */
+  private utsKayitRows(
+    request: Record<string, unknown>,
+  ): Array<Record<string, unknown>> {
+    const tckNo = text(request["tckNo"]);
+    const tesis = request["saglikTesisKodu"];
+    const rows = readUtsMaterials(this.state);
+    if (rows.length === 0) {
+      return [
+        {
+          kullanimBildirimID: "SYNTHETIC_KULLANIM_BILDIRIM_000001",
+          saglikTesisKodu: typeof tesis === "number" ? tesis : null,
+          TCKimlikNo: tckNo,
+          seriNo: "SYNTHETIC_SERI_000001",
+          lotNo: "SYNTHETIC_LOT_000001",
+          hizmetSunucuReferansNo: "SYNTHETIC_MALZEME_REF_000001",
+          takipNo:
+            this.state.identifiers.get("takipNo") ?? "SYNTHETIC_TAKIPNO_000001",
+          durum: "H",
+        },
+      ];
+    }
+    return rows.map((row) => ({
+      kullanimBildirimID: row.kullanimBildirimID,
+      saglikTesisKodu: row.saglikTesisKodu,
+      TCKimlikNo: tckNo,
+      seriNo: row.seriNo,
+      lotNo: row.lotNo,
+      hizmetSunucuReferansNo: row.hizmetSunucuRefNo,
+      takipNo: row.takipNo,
+      durum: row.confirmed ? "E" : "H",
+    }));
+  }
+
+  /**
    * Tablo 4.3.2.c (s.243-244): when invoices cannot be cancelled, the
    * response carries one FaturaIptalHataliKayitDVO row per delivery number.
    * The sandbox cancels all-or-nothing, so the rows appear when none of the
@@ -312,6 +481,7 @@ export class Sandbox {
       response["islemBilgileri"] = rows;
       // The invoice echoes these lines back as its IslemDetayDVO rows.
       this.state.record("serviceLines", { rows });
+      this.recordUtsMaterials(request);
       // Consumers (identifier adoption) read the top-level field; keep it
       // consistent with the composed rows when service lines exist.
       const last = (
@@ -474,6 +644,9 @@ export class Sandbox {
           sonucMesaji: "Islem basari ile tamamlandi.",
         },
       ];
+    }
+    if (outputDvo === "UtsKesinlestirmeSorguCevapDVO") {
+      response["utsKesinlestirmeKayitDVO"] = this.utsKayitRows(request);
     }
     if (outputDvo === "TakipDVO") {
       // Tablo 4.1.2.b (s.165-168): the tracking record of the episode —

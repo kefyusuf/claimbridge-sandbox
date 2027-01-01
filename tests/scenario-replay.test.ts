@@ -51,7 +51,7 @@ describe("http scenario replay conformance (G53)", () => {
       scenarios: ScenarioContract[];
     };
     // A fresh session per scenario keeps replay state effects isolated.
-    expect(bundle.scenarios).toHaveLength(9);
+    expect(bundle.scenarios).toHaveLength(13);
     for (const scenario of bundle.scenarios) {
       const result = await replayScenario(scenario);
       expect(result["sonucKodu"], `scenario ${scenario.id} sonucKodu`).toBe(

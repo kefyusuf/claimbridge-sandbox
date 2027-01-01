@@ -6,6 +6,7 @@
  */
 import type { BundleCollection } from "./loadBundle.ts";
 import type { EpisodeState } from "./EpisodeState.ts";
+import { readUtsMaterials } from "./UtsMaterials.ts";
 import type { CallResult } from "./Sandbox.ts";
 
 interface Rule {
@@ -48,12 +49,21 @@ const ANNEX7_PROSTHESIS_CODES = new Set([
 ]);
 
 /** Parses dd.mm.yyyy guide dates; returns null for anything else. */
-function parseTrDate(value: unknown): { y: number; m: number } | null {
+function parseTrDate(
+  value: unknown,
+): { y: number; m: number; d: number } | null {
   if (typeof value !== "string") return null;
   const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value);
   if (!m) return null;
-  return { y: Number(m[3]), m: Number(m[2]) };
+  return { y: Number(m[3]), m: Number(m[2]), d: Number(m[1]) };
 }
+
+/** A parsed guide date as one comparable number (yyyymmdd). */
+const dayNumber = (date: { y: number; m: number; d: number }): number =>
+  date.y * 10000 + date.m * 100 + date.d;
+
+/** Guide s.44: a unit-tracked material bought after this date (02.07.2018) needs its notification number. */
+const UTS_PURCHASE_CUTOFF = 20180702;
 
 export class RulesLayer {
   private rules: Rule[];
@@ -165,6 +175,52 @@ export class RulesLayer {
           };
         }
         return null;
+      }
+      // invoice-rule (guide s.43, code 0963; spec v0.20.0): a unit-tracked
+      // material must be confirmed through the ÜTS service before its takip
+      // is invoiced. The message names the first line still unconfirmed.
+      case "uts-kesinlestirme-before-invoice": {
+        const open = readUtsMaterials(state).find((row) => !row.confirmed);
+        if (!open) return null;
+        return {
+          sonucKodu: "0963",
+          sonucMesaji:
+            `${open.takipNo} nolu takip içinde ${open.hizmetSunucuRefNo} ` +
+            "hizmet sunucu referans nolu malzeme için kesinleştirme " +
+            "yapılmamıştır. Faturalamadan önce utsKullanimKesinlestirme " +
+            "servisi ile bildirim yapmanız gerekmektedir.",
+        };
+      }
+      // conditional-required-field rule (guide s.44, code 0965; spec
+      // v0.20.0): a unit-tracked material — a serial or lot number —
+      // bought after 02.07.2018 must carry its Kullanım Bildirim ID. A
+      // purchase date that is missing or unreadable counts as after the
+      // cutoff, so the check never passes on bad input.
+      case "uts-kullanim-bildirim-id-required": {
+        const entries = Array.isArray(request["malzemeBilgileri"])
+          ? (request["malzemeBilgileri"] as Array<Record<string, unknown>>)
+          : [];
+        const missing = entries.find((line) => {
+          const tracked =
+            typeof line["seriNo"] === "string" ||
+            typeof line["lotNo"] === "string";
+          const notified =
+            typeof line["kullanimBildirimID"] === "string" &&
+            line["kullanimBildirimID"] !== "";
+          const bought = parseTrDate(line["malzemeSatinAlisTarihi"]);
+          return (
+            tracked &&
+            !notified &&
+            (bought === null || dayNumber(bought) > UTS_PURCHASE_CUTOFF)
+          );
+        });
+        if (!missing) return null;
+        return {
+          sonucKodu: "0965",
+          sonucMesaji:
+            "2 Temmuz 2018'den sonra satın alınan tekil takipli malzemeler " +
+            "için Kullanım Bildirim ID bilgisi gönderilmesi zorunludur.",
+        };
       }
       // No sandbox handler for this rule id yet.
       default:

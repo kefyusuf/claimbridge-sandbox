@@ -64,7 +64,7 @@ describe("bundle loader (sandbox M0)", () => {
     ]);
   });
 
-  it("resolves the nine scenario contracts", () => {
+  it("resolves the thirteen scenario contracts", () => {
     const ids = bundle.scenarios.map((s: Record<string, unknown>) => s["id"]);
     expect(ids.sort()).toEqual([
       "duplicate-invoice",
@@ -76,6 +76,10 @@ describe("bundle loader (sandbox M0)", () => {
       "service-timeout",
       "taahhut-dis-annex7-restriction",
       "takip-ara-window-limit",
+      "uts-kesinlestirme-before-invoice",
+      "uts-kesinlestirme-bildirim-mismatch",
+      "uts-kesinlestirme-iptal-conflict",
+      "uts-kullanim-bildirim-id-required",
     ]);
   });
 });
