@@ -12,14 +12,14 @@ beforeAll(() => {
 
 describe("bundle loader (sandbox M0)", () => {
   it("loads the spec bundle with all seven collections", () => {
-    expect(bundle.specVersion).toBe("0.19.1");
+    expect(bundle.specVersion).toBe("0.20.0");
     expect(bundle.services).toHaveLength(9);
-    expect(bundle.methods).toHaveLength(77);
-    expect(bundle.dvos).toHaveLength(227);
-    expect(bundle.enums).toHaveLength(81);
-    expect(bundle.rules).toHaveLength(7);
-    expect(bundle.workflows).toHaveLength(4);
-    expect(bundle.scenarios).toHaveLength(9);
+    expect(bundle.methods).toHaveLength(80);
+    expect(bundle.dvos).toHaveLength(235);
+    expect(bundle.enums).toHaveLength(82);
+    expect(bundle.rules).toHaveLength(8);
+    expect(bundle.workflows).toHaveLength(5);
+    expect(bundle.scenarios).toHaveLength(13);
   });
 
   it("carries the corrected code lists from spec v0.11.0 (G54)", () => {
@@ -64,7 +64,7 @@ describe("bundle loader (sandbox M0)", () => {
     ]);
   });
 
-  it("resolves the nine scenario contracts", () => {
+  it("resolves the thirteen scenario contracts", () => {
     const ids = bundle.scenarios.map((s: Record<string, unknown>) => s["id"]);
     expect(ids.sort()).toEqual([
       "duplicate-invoice",
@@ -76,6 +76,10 @@ describe("bundle loader (sandbox M0)", () => {
       "service-timeout",
       "taahhut-dis-annex7-restriction",
       "takip-ara-window-limit",
+      "uts-kesinlestirme-before-invoice",
+      "uts-kesinlestirme-bildirim-mismatch",
+      "uts-kesinlestirme-iptal-conflict",
+      "uts-kullanim-bildirim-id-required",
     ]);
   });
 });
